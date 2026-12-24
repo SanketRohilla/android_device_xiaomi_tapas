@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 TeamRemixReborn
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Centered punch-hole cutout (504,18:576,84 @ 1080x2400) -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 504,18 L 504,84 L 576,84 L 576,18 Z</string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">M 504,18 L 504,84 L 576,84 L 576,18 Z</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+
+    <!-- Display refresh rate (60Hz default / 120Hz peak AMOLED) -->
+    <integer name="config_defaultRefreshRate">60</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- AOD & Double Tap to Wake -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_supportDoubleTapWake">true</bool>
+
+    <!-- Side-mounted fingerprint sensor (verify enum against target frameworks/base) -->
+    <bool name="config_is_powerbutton_fps">true</bool>
+    <integer name="config_fingerprintSensorLocation">2</integer>
+</resources>

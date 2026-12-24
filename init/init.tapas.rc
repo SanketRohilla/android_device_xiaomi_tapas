@@ -1,0 +1,94 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on post-fs && property:ro.boot.hwname=topaz
+    start stflashtool
+    setprop ro.vendor.se.type HCE,UICC
+
+on boot
+    # Display sysfs permissions (XiaomiParts / DisplayFeature)
+    chown system system /sys/class/mi_display/disp-DSI-0/disp_param
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/disp_param
+    chown system system /sys/class/mi_display/disp-DSI-0/mipi_rw
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/mipi_rw
+    chown system system /sys/class/mi_display/disp-DSI-0/panel_info
+    chmod 0444 /sys/class/mi_display/disp-DSI-0/panel_info
+    chown system system /sys/class/mi_display/disp-DSI-0/doze_brightness
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/doze_brightness
+
+    # Touch sysfs & device permissions (XiaomiParts / DT2W / TouchFeature)
+    chown system system /dev/xiaomi-touch
+    chmod 0664 /dev/xiaomi-touch
+    chown system system /sys/class/touch/touch_dev/palm_sensor
+    chmod 0664 /sys/class/touch/touch_dev/palm_sensor
+    chown system system /sys/class/touch/tp_dev/fod_status
+    chmod 0664 /sys/class/touch/tp_dev/fod_status
+
+    # Thermal sysfs permissions
+    chown system system /sys/class/thermal/thermal_message/sconfig
+    chmod 0664 /sys/class/thermal/thermal_message/sconfig
+    chown system system /sys/class/thermal/thermal_message/temp_state
+    chmod 0664 /sys/class/thermal/thermal_message/temp_state
+
+    # Vibrator & Torch LED permissions
+    chown system system /sys/class/leds/vibrator/state
+    chmod 0660 /sys/class/leds/vibrator/state
+    chown system system /sys/class/leds/vibrator/duration
+    chmod 0660 /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/activate
+    chmod 0660 /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/led:torch/brightness
+    chmod 0660 /sys/class/leds/led:torch/brightness
+
+on boot && property:ro.boot.hwname=topaz
+    start nfc_hal_service
+    setprop ro.hardware.nfc ST_NFC
+    setprop ro.vendor.nfc.repair 1
+    setprop ro.vendor.nfc.dispatch_optim 1
+
+# SKU Model Differentiation
+on boot && property:ro.boot.product.hardware.sku=m7g
+    setprop ro.vendor.product.model 23021RAAEG
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=m7g_ss
+    setprop ro.vendor.product.model 23021RAAEG
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=m7in
+    setprop ro.vendor.product.model 23021RAAEI
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=m7in_ss
+    setprop ro.vendor.product.model 23021RAAEI
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=m7l
+    setprop ro.vendor.product.model 23028RA60L
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=m7l_ss
+    setprop ro.vendor.product.model 23028RA60L
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=um7in
+    setprop ro.vendor.product.model 23027RAD4I
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=um7in_ss
+    setprop ro.vendor.product.model 23027RAD4I
+    setprop ro.vendor.product.marketname "Redmi Note 12"
+
+on boot && property:ro.boot.product.hardware.sku=m7n
+    setprop ro.vendor.product.model 23021RAA2Y
+    setprop ro.vendor.product.marketname "Redmi Note 12 NFC"
+
+on boot && property:ro.boot.product.hardware.sku=m7n_ss
+    setprop ro.vendor.product.model 23021RAA2Y
+    setprop ro.vendor.product.marketname "Redmi Note 12 NFC"
+
+on boot && property:ro.boot.product.hardware.sku=um7n
+    setprop ro.vendor.product.model 23021RAA2Y
+    setprop ro.vendor.product.marketname "Redmi Note 12 NFC"

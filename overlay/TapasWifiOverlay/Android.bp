@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2026 TeamRemixReborn
+// SPDX-License-Identifier: Apache-2.0
+//
+
+runtime_resource_overlay {
+    name: "TapasWifiOverlay",
+    vendor: true,
+    resource_dirs: ["res"],
+    sdk_version: "current",
+}

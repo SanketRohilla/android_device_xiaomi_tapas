@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 TeamRemixReborn
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Status bar height accommodating centered punch-hole cutout (top=18, bottom=84 @ 440dpi) -->
+    <dimen name="status_bar_height_portrait">102px</dimen>
+    <dimen name="rounded_corner_radius">32dp</dimen>
+</resources>

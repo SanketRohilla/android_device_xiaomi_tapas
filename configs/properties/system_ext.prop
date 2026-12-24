@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+dalvik.vm.dex2oat64.enabled=true
+persist.vendor.dpm.feature=11

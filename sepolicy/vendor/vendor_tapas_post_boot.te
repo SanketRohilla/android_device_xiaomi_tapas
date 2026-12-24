@@ -1,0 +1,25 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_tapas_post_boot, domain;
+type vendor_tapas_post_boot_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_tapas_post_boot)
+
+allow vendor_tapas_post_boot vendor_shell_exec:file rx_file_perms;
+allow vendor_tapas_post_boot vendor_toolbox_exec:file rx_file_perms;
+
+allow vendor_tapas_post_boot sysfs_lru_gen_min_ttl:file rw_file_perms;
+allow vendor_tapas_post_boot sysfs_zram:dir r_dir_perms;
+allow vendor_tapas_post_boot sysfs_zram:file rw_file_perms;
+allow vendor_tapas_post_boot proc_swaps:file r_file_perms;
+
+allow vendor_tapas_post_boot cgroup:dir r_dir_perms;
+allow vendor_tapas_post_boot cgroup:file rw_file_perms;
+allow vendor_tapas_post_boot cgroup_v2:dir r_dir_perms;
+allow vendor_tapas_post_boot cgroup_v2:file rw_file_perms;
+
+allow vendor_tapas_post_boot sysfs_ufs_tapas:dir r_dir_perms;
+allow vendor_tapas_post_boot sysfs_ufs_tapas:file rw_file_perms;

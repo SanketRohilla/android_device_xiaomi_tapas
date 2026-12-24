@@ -48,6 +48,11 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libmisight.so', 'libmisight_shim.so'),
     (
         'vendor/bin/hw/android.hardware.security.keymint-service-qti',
+        'vendor/lib64/libqtikeymint.so',
+    ): blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so')
+        .add_needed('android.hardware.security.rkp-V3-ndk.so'),
+    (
         'vendor/bin/qms',
         'vendor/bin/xtwifi-client',
         'vendor/lib/libkeymasterdeviceutils.so',
@@ -60,7 +65,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/liblbs_core.so',
         'vendor/lib64/libqcc_sdk.so',
         'vendor/lib64/libqtikeymaster4.so',
-        'vendor/lib64/libqtikeymint.so',
         'vendor/lib64/libwifi-hal-qcom.so',
         'vendor/lib64/libwifi-hal.so',
         'vendor/lib64/libwvaidl.so',
@@ -106,6 +110,34 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libeffectsconfig.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    (
+        'vendor/lib/camera/components/com.qti.node.dewarp.so',
+        'vendor/lib/camera/components/com.vidhance.node.processing.so',
+        'vendor/lib64/camera/components/com.qti.node.dewarp.so',
+        'vendor/lib64/camera/components/com.vidhance.node.processing.so',
+    ): blob_fixup()
+        .replace_needed('libui.so', 'libui-v34.so'),
+    (
+        'vendor/etc/libnfc-hal-st.conf',
+        'vendor/etc/libnfc-nci.conf',
+    ): blob_fixup()
+        .regex_replace('/data/nfc', '/data/vendor/nfc'),
+    'vendor/etc/init/android.hardware.gnss-aidl-service-qti.rc': blob_fixup()
+        .regex_replace(' vendor_ssgtzd', ''),
+    (
+        'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm.policy',
+        'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy',
+    ): blob_fixup()
+        .add_line_if_missing('setsockopt: 1'),
+    (
+        'vendor/lib/libqcrilNr.so',
+        'vendor/lib/libril-db.so',
+        'vendor/lib64/libqcrilNr.so',
+        'vendor/lib64/libril-db.so',
+    ): blob_fixup()
+        .binary_regex_replace(rb'persist\.vendor\.radio\.poweron_opt', rb'persist.vendor.radio.poweron_ign'),
+    'vendor/etc/qcril_database/upgrade/config/6.0_config.sql': blob_fixup()
+        .regex_replace('persist.vendor.radio.poweron_opt', 'persist.vendor.radio.poweron_ign'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

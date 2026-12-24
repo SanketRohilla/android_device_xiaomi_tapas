@@ -4,7 +4,7 @@
     SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Status bar height accommodating centered punch-hole cutout (top=18, bottom=84 @ 440dpi) -->
-    <dimen name="status_bar_height_portrait">102px</dimen>
-    <dimen name="rounded_corner_radius">32dp</dimen>
+    <dimen name="status_bar_height_portrait">94px</dimen>
+    <dimen name="rounded_corner_radius">20dp</dimen>
+    <dimen name="rounded_corner_content_padding">10dp</dimen>
 </resources>

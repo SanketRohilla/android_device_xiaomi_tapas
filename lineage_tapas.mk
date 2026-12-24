@@ -13,10 +13,15 @@ $(call inherit-product, $(LOCAL_DIR)/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_phone.mk)
 
-# LineageSDK-specific RRO overlay & Lineage Lights HAL (kept out of device.mk for multi-ROM portability)
+# LineageSDK-specific RRO overlay, Lineage Lights & Lineage Health (kept out of device.mk for multi-ROM portability)
 PRODUCT_PACKAGES += \
     TapasLineageSDKOverlay \
-    android.hardware.light-service.lineage
+    android.hardware.light-service.lineage \
+    vendor.lineage.health-service.default
+
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/input_suspend)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
 
 PRODUCT_NAME := lineage_tapas
 PRODUCT_DEVICE := tapas

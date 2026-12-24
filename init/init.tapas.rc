@@ -80,3 +80,14 @@ on boot && property:ro.boot.product.hardware.sku=m7n_ss
 on boot && property:ro.boot.product.hardware.sku=um7n
     setprop ro.vendor.product.model 23021RAA2Y
     setprop ro.vendor.product.marketname "Redmi Note 12 NFC"
+
+# Linux 7.3.11-native post-boot tuning (MGLRU / ZRAM / uclamp / UFS read-ahead)
+on property:sys.boot_completed=1
+    start vendor.tapas-post-boot
+
+service vendor.tapas-post-boot /vendor/bin/init.tapas.post_boot.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot

@@ -84,7 +84,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.qti.ufs.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qti.ufs.rc \
     $(LOCAL_PATH)/init/init.stnfc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.stnfc.rc \
     $(LOCAL_PATH)/init/init.target.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.target.rc \
-    $(LOCAL_PATH)/init/init.tapas.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tapas.rc
+    $(LOCAL_PATH)/init/init.tapas.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tapas.rc \
+    $(LOCAL_PATH)/init/init.tapas.post_boot.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.tapas.post_boot.sh
 
 # AOSP Hardware Permissions
 PRODUCT_COPY_FILES += \
@@ -147,11 +148,25 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/nfc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_um7n/android.hardware.nfc.uicc.xml \
     $(LOCAL_PATH)/configs/permissions/nfc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_um7n/android.hardware.se.omapi.uicc.xml
 
+# NFC System Packages (runtime-gated to topaz SKUs via odm permissions & VINTF)
+PRODUCT_PACKAGES += \
+    NfcNci \
+    SecureElement \
+    Tag
+
+# Wi-Fi Firmware Symlinks
+PRODUCT_PACKAGES += \
+    firmware_wlan_mac.bin_symlink \
+    firmware_WCNSS_qcom_cfg.ini_symlink
+
 # Standalone RRO Overlays
 PRODUCT_PACKAGES += \
+    TapasCarrierConfigOverlay \
+    TapasDeviceAsWebcamOverlay \
     TapasFrameworksOverlay \
-    TapasSystemUIOverlay \
     TapasSettingsOverlay \
+    TapasSystemUIOverlay \
+    TapasTelephonyOverlay \
     TapasWifiOverlay
 
 # Compat & Shims
@@ -160,7 +175,8 @@ PRODUCT_PACKAGES += \
     libmisight_shim \
     libssl-v33 \
     libstagefright_foundation-v33 \
-    libtinyxml2-v34
+    libtinyxml2-v34 \
+    libui-v34
 
 # XiaomiParts
 PRODUCT_PACKAGES += \

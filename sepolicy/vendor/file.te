@@ -5,3 +5,5 @@
 
 type sysfs_vibrator_tapas, sysfs_type, fs_type;
 type sysfs_fp_tapas, sysfs_type, fs_type;
+type sysfs_lru_gen_min_ttl, sysfs_type, fs_type;
+type sysfs_ufs_tapas, sysfs_type, fs_type;

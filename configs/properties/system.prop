@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+ro.adb.secure=1
+ro.charger.enable_suspend=1
+ro.incremental.enable=yes
+persist.sys.fuse.passthrough.enable=true
+debug.hwui.skia_atrace_enabled=false

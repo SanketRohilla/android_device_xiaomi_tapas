@@ -6,6 +6,9 @@
 # Open-Source AIDL Vibrator HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.tapas u:object_r:hal_vibrator_default_exec:s0
 
+# 7.3.11 Post-Boot Script
+/(vendor|system/vendor)/bin/init\.tapas\.post_boot\.sh                     u:object_r:vendor_tapas_post_boot_exec:s0
+
 # Xiaomi Thermal Daemon
 /(vendor|system/vendor)/bin/mi_thermald                                  u:object_r:mi_thermald_exec:s0
 /data/vendor/thermal(/.*)?                                               u:object_r:mi_thermald_data_file:s0

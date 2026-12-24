@@ -19,4 +19,54 @@
 
     <!-- Side-mounted fingerprint sensor -->
     <bool name="config_is_powerbutton_fps">true</bool>
+
+    <!-- IWLAN service bindings (from stock FrameworksResTarget_Vendor) -->
+    <string name="config_qualified_networks_service_package" translatable="false">vendor.qti.iwlan</string>
+    <string name="config_wlan_data_service_package" translatable="false">vendor.qti.iwlan</string>
+    <string name="config_wlan_network_service_package" translatable="false">vendor.qti.iwlan</string>
+
+    <!-- Screen brightness & debounce bounds (Samsung AMOLED 450 nit typical / HBM panel) -->
+    <item name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.0035</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.15</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" type="dimen">1.0</item>
+    <item name="config_screenBrightnessDimFloat" type="dimen">0.0035</item>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
+
+    <!-- Ambient lux-to-nit AMOLED auto-brightness curve -->
+    <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+        <item>16</item>
+        <item>32</item>
+        <item>64</item>
+        <item>128</item>
+        <item>256</item>
+        <item>512</item>
+        <item>1024</item>
+        <item>2048</item>
+        <item>4096</item>
+        <item>8192</item>
+        <item>16384</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>2.5</item>
+        <item>4.0</item>
+        <item>7.0</item>
+        <item>13.0</item>
+        <item>22.0</item>
+        <item>35.0</item>
+        <item>55.0</item>
+        <item>85.0</item>
+        <item>130.0</item>
+        <item>185.0</item>
+        <item>250.0</item>
+        <item>330.0</item>
+        <item>420.0</item>
+        <item>500.0</item>
+        <item>600.0</item>
+        <item>700.0</item>
+    </array>
 </resources>

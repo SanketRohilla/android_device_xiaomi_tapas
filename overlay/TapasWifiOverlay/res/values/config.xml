@@ -7,4 +7,9 @@
     <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
     <bool translatable="false" name="config_wifiSoftapIeee80211acSupported">true</bool>
     <bool translatable="false" name="config_wifi_dual_band_support">true</bool>
+    <bool translatable="false" name="config_wifi_softap_acs_supported">true</bool>
+    <bool translatable="false" name="config_wifiSaeH2eSupported">true</bool>
+    <bool translatable="false" name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
+    <bool translatable="false" name="config_wifi_dual_sap_mode_enabled">false</bool>
+    <string translatable="false" name="config_wifi_tcp_buffers">524288,1048576,2097152,524288,1048576,4194304</string>
 </resources>

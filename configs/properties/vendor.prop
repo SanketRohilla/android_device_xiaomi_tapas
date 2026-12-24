@@ -1,0 +1,84 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Graphics / Adreno 610 / 120Hz SurfaceFlinger
+ro.opengles.version=196610
+ro.hardware.egl=adreno
+ro.hardware.vulkan=adreno
+graphics.gpu.profiler.support=true
+debug.sf.enable_gl_backpressure=1
+debug.sf.latch_unsignaled=1
+debug.renderengine.backend=skiaglthreaded
+debug.hwui.use_hint_manager=true
+debug.sf.enable_adpf_cpu_hint=true
+ro.vendor.display.type=oled
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.protected_contents=true
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.set_idle_timer_ms=1100
+ro.surface_flinger.set_touch_timer_ms=200
+ro.surface_flinger.set_display_power_timer_ms=1000
+ro.surface_flinger.enable_frame_rate_override=true
+
+# Audio / Fluence
+persist.vendor.audio.fluence.voicecall=true
+persist.vendor.audio.fluence.speaker=true
+persist.vendor.audio.fluence.voicerec=false
+persist.vendor.audio.fluence.tmic.enabled=false
+ro.vendor.audio.sdk.fluencetype=fluence
+vendor.audio.feature.a2dp_offload.enable=true
+
+# Bluetooth A2DP Offload
+ro.bluetooth.a2dp_offload.supported=true
+persist.bluetooth.a2dp_offload.disabled=false
+persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
+persist.vendor.qcom.bluetooth.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac
+persist.vendor.qcom.bluetooth.soc=cherokee
+
+# Media / Codec2
+media.settings.xml=/vendor/etc/media_profiles_khaje_v0.xml
+vendor.media.target_variant=_khaje_v0
+vendor.mm.enable.qcom_parser=16711663
+debug.c2.use_dmabufheaps=1
+
+# Camera
+vendor.camera.aux.packagelist=org.lineageos.aperture,com.android.camera
+persist.vendor.camera.privapp.list=org.lineageos.aperture,com.android.camera
+persist.vendor.camera.expose.aux=1
+
+# Telephony / RIL / IMS (LTE-only, no NR/5G)
+rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
+telephony.lteOnCdmaDevice=1
+ro.telephony.default_network=9,9
+persist.vendor.radio.atfwd.start=true
+persist.vendor.radio.enableadvancedscan=true
+persist.vendor.radio.rat_on=combine
+persist.vendor.radio.custom_ecc=1
+persist.vendor.data.iwlan.enable=true
+persist.dbg.ims_volte_enable=1
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+
+# USB & FRP
+vendor.usb.use_ffs_mtp=1
+vendor.usb.rndis.func.name=gsi
+vendor.usb.rmnet.func.name=gsi
+ro.frp.pst=/dev/block/bootdevice/by-name/frp
+
+# Fingerprint / NFC
+ro.hardware.fp.sideCap=true
+ro.nfc.port=I2C
+
+# Perf / LMKD PSI
+ro.vendor.extension_library=libqti-perfd-client.so
+ro.lmk.use_psi=true
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.kill_heaviest_task=true
+
+# DRM / Netflix (stock OS2.0.210.0.VMTMIXM)
+ro.netflix.bsp_rev=Q6115-31409-1

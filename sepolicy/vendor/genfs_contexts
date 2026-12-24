@@ -21,3 +21,7 @@ genfscon sysfs /devices/platform/soc/soc:pwm_vibrator/leds/vibrator      u:objec
 
 # Fingerprint (FPC1020)
 genfscon sysfs /devices/platform/soc/soc:fpc1020                         u:object_r:sysfs_fp_tapas:s0
+
+# MGLRU & UFS Runtime Tuning
+genfscon sysfs /kernel/mm/lru_gen/min_ttl_ms                             u:object_r:sysfs_lru_gen_min_ttl:s0
+genfscon sysfs /devices/platform/soc/4804000.ufshc                       u:object_r:sysfs_ufs_tapas:s0

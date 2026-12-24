@@ -9,7 +9,10 @@ PRODUCT_BUILD_VENDOR_DLKM_IMAGE := true
 PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -43,25 +46,30 @@ PRODUCT_PACKAGES += \
     update_verifier \
     fastbootd
 
-# Soong namespaces
+# Soong config & namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
-# Open-Source AIDL HALs
+$(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
+$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
+
+# Open-Source AIDL / QTI HALs
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery \
     android.hardware.bluetooth.audio-impl \
+    audio.bluetooth.default \
+    android.hardware.drm-service.clearkey \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery \
     android.hardware.ir-service.example \
-    android.hardware.lights-service.qti \
-    android.hardware.memtrack-service.qti \
-    android.hardware.power-service.qti \
+    android.hardware.power-service-qti \
     android.hardware.usb-service.qti \
     android.hardware.usb.gadget-service.qti \
+    usb_compositions.conf \
     android.hardware.vibrator-service.tapas \
-    android.hardware.wifi-service
+    android.hardware.wifi-service \
+    vendor.qti.hardware.memtrack-service
 
 # Fstab
 PRODUCT_COPY_FILES += \

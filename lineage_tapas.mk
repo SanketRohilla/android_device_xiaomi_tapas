@@ -13,9 +13,10 @@ $(call inherit-product, $(LOCAL_DIR)/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_phone.mk)
 
-# LineageSDK-specific RRO overlay (kept out of device.mk for multi-ROM portability)
+# LineageSDK-specific RRO overlay & Lineage Lights HAL (kept out of device.mk for multi-ROM portability)
 PRODUCT_PACKAGES += \
-    TapasLineageSDKOverlay
+    TapasLineageSDKOverlay \
+    android.hardware.light-service.lineage
 
 PRODUCT_NAME := lineage_tapas
 PRODUCT_DEVICE := tapas

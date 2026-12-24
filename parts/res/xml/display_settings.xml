@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 TeamRemixReborn
+    SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="dc_dimming"
+        android:summary="@string/dc_dimming_summary"
+        android:title="@string/dc_dimming_title" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="hbm"
+        android:summary="@string/hbm_summary"
+        android:title="@string/hbm_title" />
+
+    <Preference
+        android:key="per_app_refresh_rate"
+        android:summary="@string/refresh_rate_per_app_summary"
+        android:title="@string/refresh_rate_per_app_title" />
+</PreferenceScreen>

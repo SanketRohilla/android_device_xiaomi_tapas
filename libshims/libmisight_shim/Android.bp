@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2026 TeamRemixReborn
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libmisight_shim",
+    srcs: ["misight_shim.cpp"],
+    vendor: true,
+    compile_multilib: "both",
+}

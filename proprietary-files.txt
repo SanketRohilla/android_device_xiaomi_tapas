@@ -141,7 +141,6 @@ vendor/lib/liblx-ar_util.so
 vendor/lib/liblx-osal.so
 vendor/lib/libmediautils_vendor.so
 vendor/lib/libmemunreachable.so
-vendor/lib/libmisight.so
 vendor/lib/libpal_net_if.so
 vendor/lib/libpalclient.so
 vendor/lib/libsndcardparser.so
@@ -201,7 +200,6 @@ vendor/lib64/liblx-ar_util.so
 vendor/lib64/liblx-osal.so
 vendor/lib64/libmediautils_vendor.so
 vendor/lib64/libmemunreachable.so
-vendor/lib64/libmisight.so
 vendor/lib64/libpal_net_if.so
 vendor/lib64/libpalclient.so
 vendor/lib64/libsndcardparser.so

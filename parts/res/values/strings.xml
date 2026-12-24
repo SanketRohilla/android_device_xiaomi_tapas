@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 TeamRemixReborn
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="parts_app_label">Xiaomi Features</string>
+
+    <!-- Display -->
+    <string name="display_settings_title">Xiaomi Display</string>
+    <string name="display_settings_summary">DC dimming, High Brightness Mode, and per-app refresh rate</string>
+    <string name="dc_dimming_title">DC Dimming (Anti-Flicker)</string>
+    <string name="dc_dimming_summary">Reduce OLED PWM flicker at low brightness levels</string>
+    <string name="hbm_title">High Brightness Mode</string>
+    <string name="hbm_summary">Temporarily boost maximum panel brightness outdoors</string>
+    <string name="refresh_rate_per_app_title">Per-App Refresh Rate</string>
+    <string name="refresh_rate_per_app_summary">Override display refresh rate per application (60 / 90 / 120 Hz)</string>
+
+    <!-- Touch -->
+    <string name="touch_settings_title">Touch Optimization</string>
+    <string name="touch_settings_summary">Game mode, touch sensitivity, edge filter, and wake gesture sync</string>
+    <string name="touch_game_mode_title">Game Mode &amp; High Polling</string>
+    <string name="touch_game_mode_summary">Boost touch sampling responsiveness while gaming</string>
+    <string name="touch_sensitivity_title">Touch Sensitivity</string>
+    <string name="touch_sensitivity_summary">Adjust tap and swipe response threshold</string>
+    <string name="touch_edge_filter_title">Edge Mistouch Filter</string>
+    <string name="touch_edge_filter_summary">Adjust palm rejection zone along screen edges</string>
+    <string name="touch_dt2w_title">Double-Tap to Wake</string>
+    <string name="touch_dt2w_summary">Sync AOSP double-tap wake state with touch controller</string>
+    <string name="touch_reset_title">Reset to Defaults</string>
+    <string name="touch_reset_summary">Restore kernel default touch controller parameters</string>
+
+    <!-- Thermal -->
+    <string name="thermal_title">Per-App Thermal Profiles</string>
+    <string name="thermal_summary">Assign mi_thermald performance profiles per application</string>
+
+    <!-- Charging -->
+    <string name="charge_settings_title">Charging Control</string>
+    <string name="charge_settings_summary">Suspend battery charging to power device directly from USB</string>
+    <string name="bypass_charging_title">Bypass Charging</string>
+    <string name="bypass_charging_summary">Pause battery charging while plugged in to reduce heat</string>
+
+    <!-- Clear Speaker -->
+    <string name="clear_speaker_title">Clear Speaker</string>
+    <string name="clear_speaker_summary">Play a 30-second low-frequency tone to help clear dust from speakers</string>
+    <string name="clear_speaker_enable_title">Play Cleaning Tone</string>
+    <string name="clear_speaker_enable_summary">Temporarily sets media volume to maximum for 30 seconds</string>
+    <string name="clear_speaker_footer">Place the device with the speaker facing downward. Playback stops automatically after 30 seconds or when leaving this screen.</string>
+</resources>

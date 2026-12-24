@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type sysfs_vibrator_tapas, sysfs_type, fs_type;
+type sysfs_fp_tapas, sysfs_type, fs_type;

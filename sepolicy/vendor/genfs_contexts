@@ -1,0 +1,23 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Display (mi_disp_k73)
+genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0       u:object_r:sysfs_mi_display:s0
+
+# Touch (xiaomi_touch)
+genfscon sysfs /devices/virtual/touch                                    u:object_r:sysfs_xiaomi_touch:s0
+
+# Thermal Message (mi_thermald)
+genfscon sysfs /devices/virtual/thermal/thermal_message                  u:object_r:sysfs_thermal_message:s0
+
+# Battery / Charging Control (nopmi_chg)
+genfscon sysfs /devices/virtual/qcom-battery                             u:object_r:sysfs_qcom_battery_tapas:s0
+genfscon sysfs /class/qcom-battery                                       u:object_r:sysfs_qcom_battery_tapas:s0
+
+# Vibrator (leds-qpnp-vibrator-ldo-tz)
+genfscon sysfs /devices/platform/soc/soc:pwm_vibrator/leds/vibrator      u:object_r:sysfs_vibrator_tapas:s0
+
+# Fingerprint (FPC1020)
+genfscon sysfs /devices/platform/soc/soc:fpc1020                         u:object_r:sysfs_fp_tapas:s0

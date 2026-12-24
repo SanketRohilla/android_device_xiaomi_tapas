@@ -1,0 +1,6 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow hal_nfc_default nfc_device:chr_file rw_file_perms;

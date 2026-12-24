@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type sysfs_mi_display, sysfs_type, fs_type;
+type sysfs_xiaomi_touch, sysfs_type, fs_type;
+type sysfs_thermal_message, sysfs_type, fs_type;
+type sysfs_qcom_battery_tapas, sysfs_type, fs_type;

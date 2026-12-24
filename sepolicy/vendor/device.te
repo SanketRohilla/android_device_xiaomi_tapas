@@ -3,4 +3,4 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-type touchfeature_device, dev_type;
+type vendor_fingerprint_device, dev_type;

@@ -60,7 +60,7 @@ PRODUCT_PACKAGES += \
     android.hardware.power-service.qti \
     android.hardware.usb-service.qti \
     android.hardware.usb.gadget-service.qti \
-    android.hardware.vibrator-service.qti \
+    android.hardware.vibrator-service.tapas \
     android.hardware.wifi-service
 
 # Fstab
@@ -146,8 +146,17 @@ PRODUCT_PACKAGES += \
     TapasSettingsOverlay \
     TapasWifiOverlay
 
-# XiaomiParts (Phase 3)
-# PRODUCT_PACKAGES += XiaomiParts
+# Compat & Shims
+PRODUCT_PACKAGES += \
+    libcrypto-v33 \
+    libmisight_shim \
+    libssl-v33 \
+    libstagefright_foundation-v33 \
+    libtinyxml2-v34
+
+# XiaomiParts
+PRODUCT_PACKAGES += \
+    XiaomiParts
 
 # Proprietary Vendor Tree
 $(call inherit-product-if-exists, vendor/xiaomi/tapas/tapas-vendor.mk)

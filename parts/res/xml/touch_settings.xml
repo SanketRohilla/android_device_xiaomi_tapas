@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 TeamRemixReborn
+    SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="touch_game_mode"
+        android:summary="@string/touch_game_mode_summary"
+        android:title="@string/touch_game_mode_title" />
+
+    <SeekBarPreference
+        android:key="touch_sensitivity"
+        android:summary="@string/touch_sensitivity_summary"
+        android:title="@string/touch_sensitivity_title"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="touch_edge_filter"
+        android:summary="@string/touch_edge_filter_summary"
+        android:title="@string/touch_edge_filter_title"
+        app:showSeekBarValue="true" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="touch_dt2w"
+        android:summary="@string/touch_dt2w_summary"
+        android:title="@string/touch_dt2w_title" />
+
+    <Preference
+        android:key="touch_reset"
+        android:summary="@string/touch_reset_summary"
+        android:title="@string/touch_reset_title" />
+</PreferenceScreen>

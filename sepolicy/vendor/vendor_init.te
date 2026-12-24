@@ -1,0 +1,26 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow vendor_init {
+    sysfs_mi_display
+    sysfs_xiaomi_touch
+    sysfs_thermal_message
+    sysfs_qcom_battery_tapas
+    sysfs_vibrator_tapas
+}:dir r_dir_perms;
+
+allow vendor_init {
+    sysfs_mi_display
+    sysfs_xiaomi_touch
+    sysfs_thermal_message
+    sysfs_qcom_battery_tapas
+    sysfs_vibrator_tapas
+}:file { setattr write open getattr };
+
+allow vendor_init {
+    xiaomi_touch_device
+    nfc_device
+    vendor_fingerprint_device
+}:chr_file { setattr getattr };

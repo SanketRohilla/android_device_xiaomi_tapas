@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: 2026 TeamRemixReborn
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libxiaomi_touch_jni",
+    srcs: ["xiaomi_touch_jni.cpp"],
+    system_ext_specific: true,
+    header_libs: [
+        "jni_headers",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+}

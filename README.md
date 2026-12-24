@@ -1,6 +1,6 @@
 # android_device_xiaomi_tapas
 
-Clean-room, open-source Android 17 (`lineage-24.0` / multi-ROM portable) device tree for **Xiaomi Redmi Note 12 4G** (`tapas` / NFC `topaz`).
+Open-source Android 17 (`lineage-24.0`) device tree for **Xiaomi Redmi Note 12 4G** (`tapas` / NFC `topaz`).
 
 ## Hardware Summary
 

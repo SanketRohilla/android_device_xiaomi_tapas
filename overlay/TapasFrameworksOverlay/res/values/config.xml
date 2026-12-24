@@ -17,7 +17,6 @@
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_supportDoubleTapWake">true</bool>
 
-    <!-- Side-mounted fingerprint sensor (verify enum against target frameworks/base) -->
+    <!-- Side-mounted fingerprint sensor -->
     <bool name="config_is_powerbutton_fps">true</bool>
-    <integer name="config_fingerprintSensorLocation">2</integer>
 </resources>

@@ -3,10 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-on post-fs && property:ro.boot.hwname=topaz
-    start stflashtool
-    setprop ro.vendor.se.type HCE,UICC
-
 on boot
     # Display sysfs permissions (XiaomiParts / DisplayFeature)
     chown system system /sys/class/mi_display/disp-DSI-0/disp_param
@@ -41,12 +37,6 @@ on boot
     chmod 0660 /sys/class/leds/vibrator/activate
     chown system system /sys/class/leds/led:torch/brightness
     chmod 0660 /sys/class/leds/led:torch/brightness
-
-on boot && property:ro.boot.hwname=topaz
-    start nfc_hal_service
-    setprop ro.hardware.nfc ST_NFC
-    setprop ro.vendor.nfc.repair 1
-    setprop ro.vendor.nfc.dispatch_optim 1
 
 # SKU Model Differentiation
 on boot && property:ro.boot.product.hardware.sku=m7g

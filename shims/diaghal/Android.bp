@@ -1,0 +1,9 @@
+cc_library_shared {
+    name: "vendor.qti.diaghal-V1-ndk",
+    srcs: ["vendor.qti.diaghal-V1-ndk.cpp"],
+    shared_libs: [
+        "libbinder_ndk",
+    ],
+    compile_multilib: "both",
+    system_ext_specific: true,
+}

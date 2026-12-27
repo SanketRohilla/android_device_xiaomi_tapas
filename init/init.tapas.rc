@@ -28,6 +28,15 @@ on boot
     chown system system /sys/class/thermal/thermal_message/temp_state
     chmod 0664 /sys/class/thermal/thermal_message/temp_state
 
+    # KProfiles sysfs permissions (optional kernel feature)
+    chown system system /sys/kernel/kprofiles/kp_mode
+    chmod 0664 /sys/kernel/kprofiles/kp_mode
+    chown system system /sys/module/kprofiles/parameters/kp_mode
+    chmod 0664 /sys/module/kprofiles/parameters/kp_mode
+
+    # Ensure A2DP software routing matches vendor config across dirty flashes
+    setprop persist.bluetooth.a2dp_offload.disabled true
+
     # Vibrator, Battery Bypass & Torch LED permissions
     chown system system /sys/class/leds/vibrator/brightness
     chmod 0664 /sys/class/leds/vibrator/brightness
@@ -91,3 +100,8 @@ service vendor.tapas-post-boot /vendor/bin/init.tapas.post_boot.sh
     group root system
     disabled
     oneshot
+
+# Disable legacy AOSP rild (device uses qcrilNrd)
+service vendor.ril-daemon /vendor/bin/hw/rild
+    override
+    disabled

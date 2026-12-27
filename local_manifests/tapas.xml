@@ -15,7 +15,8 @@
     <project path="vendor/xiaomi/tapas" name="SanketRohilla/proprietary_vendor_xiaomi_tapas" remote="github" revision="lineage-24.0" />
     <project path="kernel/xiaomi/sm6225" name="SanketRohilla/android_kernel_xiaomi_sm6225_7.3" remote="github" revision="cronoxremix-7.3.11" />
 
-    <!-- Xiaomi & Lineage Compatibility -->
+    <!-- Xiaomi, Dolby & Lineage Compatibility -->
     <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" revision="lineage-24.0" />
     <project path="hardware/lineage/compat" name="LineageOS/android_hardware_lineage_compat" remote="github" revision="lineage-24.0" />
+    <project path="hardware/dolby" name="SanketRohilla/android_hardware_dolby" remote="github" revision="lineage-24.0" />
 </manifest>

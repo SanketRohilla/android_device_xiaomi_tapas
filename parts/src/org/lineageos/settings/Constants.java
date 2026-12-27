@@ -33,6 +33,13 @@ public final class Constants {
     public static final String INPUT_SUSPEND_PATH = "/sys/class/qcom-battery/input_suspend";
     public static final String FASTCHARGE_MODE_PATH = "/sys/class/power_supply/battery/fastcharge_mode";
 
+    // KProfiles sysfs
+    public static final String[] KPROFILES_PATHS = {
+        "/sys/kernel/kprofiles/kp_mode",
+        "/sys/module/kprofiles/parameters/kp_mode"
+    };
+    public static final String PREF_KPROFILES_MODE = "kprofiles_mode";
+
     // Touch ioctl modes (/dev/xiaomi-touch -> enum MODE_TYPE)
     public static final int TOUCH_MODE_GAME = 0;
     public static final int TOUCH_MODE_UP_THRESHOLD = 2;

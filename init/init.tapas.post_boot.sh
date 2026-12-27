@@ -19,9 +19,6 @@ if ! grep -q '/dev/block/zram0' /proc/swaps 2>/dev/null; then
 fi
 
 # EEVDF uclamp tuning for foreground responsiveness & background capping
-if [ -w /dev/cpuctl/top-app/cpu.uclamp.min ]; then
-    echo 0 > /dev/cpuctl/top-app/cpu.uclamp.min
-fi
 if [ -w /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive ]; then
     echo 1 > /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive
 fi

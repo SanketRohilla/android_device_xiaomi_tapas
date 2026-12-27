@@ -8,7 +8,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from tapas device
-$(call inherit-product, $(LOCAL_DIR)/device.mk)
+TARGET_USES_MIUI_CAMERA := false
+
+$(call inherit-product, device/xiaomi/tapas/device.mk)
 
 # Inherit some common Lineage stuff.
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_phone.mk)
@@ -16,7 +18,6 @@ $(call inherit-product-if-exists, vendor/lineage/config/common_full_phone.mk)
 # LineageSDK-specific RRO overlay, Lineage Lights & Lineage Health (kept out of device.mk for multi-ROM portability)
 PRODUCT_PACKAGES += \
     TapasLineageSDKOverlay \
-    android.hardware.light-service.lineage \
     vendor.lineage.health-service.default
 
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/input_suspend)

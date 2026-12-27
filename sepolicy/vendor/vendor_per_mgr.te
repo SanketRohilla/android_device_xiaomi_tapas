@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+r_dir_file(vendor_per_mgr, vendor_sysfs_ssr)
+r_dir_file(vendor_per_proxy, vendor_sysfs_ssr)
+allow vendor_per_mgr vendor_ssr_device:chr_file rw_file_perms;

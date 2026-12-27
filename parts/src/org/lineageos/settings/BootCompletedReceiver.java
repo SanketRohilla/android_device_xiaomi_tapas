@@ -19,6 +19,7 @@ import android.provider.Settings;
 import android.util.Log;
 
 import org.lineageos.settings.display.RefreshRateService;
+import org.lineageos.settings.kprofiles.KProfilesUtils;
 import org.lineageos.settings.thermal.ThermalService;
 import org.lineageos.settings.touch.XiaomiTouchNative;
 import org.lineageos.settings.utils.FileUtils;
@@ -53,6 +54,10 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         } else {
             FileUtils.writeLine(Constants.INPUT_SUSPEND_PATH, "1");
         }
+
+        // Restore KProfiles mode when kernel exposes KProfiles sysfs
+        final String kpMode = prefs.getString(Constants.PREF_KPROFILES_MODE, "0");
+        KProfilesUtils.writeModeIfSupported(kpMode);
 
         // Restore Touch settings
         final boolean gameMode = prefs.getBoolean(Constants.PREF_TOUCH_GAME_MODE, false);

@@ -1,0 +1,6 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+set_prop(vendor_modprobe, vendor_modprobe_prop)

@@ -1,0 +1,14 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on init
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chmod 0664 /sys/class/backlight/panel0-backlight/brightness
+
+service vendor.light-tapas /vendor/bin/hw/android.hardware.light-service.tapas
+    class hal
+    user system
+    group system
+    shutdown critical

@@ -1,0 +1,15 @@
+vendor.all.modules.ready        u:object_r:vendor_modprobe_prop:s0
+vendor.mm.target.enable.qcom_parser u:object_r:vendor_video_prop:s0
+vendor.gatekeeper.is_security_level_spu u:object_r:vendor_disable_spu_prop:s0
+vendor.displayfeature.                  u:object_r:vendor_displayfeature_prop:s0
+ro.vendor.eyecare.                      u:object_r:vendor_displayfeature_prop:s0
+persist.vendor.dfps.                    u:object_r:vendor_displayfeature_prop:s0
+persist.vendor.power.dfps.              u:object_r:vendor_displayfeature_prop:s0
+vendor.fps_hal.                         u:object_r:vendor_fp_prop:s0
+vendor.camera.                          u:object_r:vendor_camera_prop:s0
+vendor.sys.fp                           u:object_r:vendor_fp_prop:s0
+ro.vendor.oem.sno                       u:object_r:vendor_sno_prop:s0
+ro.vendor.oem.psno                      u:object_r:vendor_sno_prop:s0
+ro.vendor.oem.imei                      u:object_r:vendor_sno_prop:s0
+ro.hardware.wlan.vendor                 u:object_r:vendor_wlanchip_prop:s0
+vendor.sys.thermal.             u:object_r:vendor_thermal_prop:s0

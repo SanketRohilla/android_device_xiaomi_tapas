@@ -10,7 +10,9 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 
+#include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <string>
 
 namespace aidl {
@@ -21,23 +23,27 @@ namespace vibrator {
 namespace {
 
 constexpr const char* kVibratorBrightnessPath = "/sys/class/leds/vibrator/brightness";
-constexpr int kVibratorOnLevel = 100;
+constexpr int kVibratorMinLevel = 25;
+constexpr int kVibratorMaxLevel = 100;
 constexpr int kVibratorOffLevel = 0;
+constexpr int32_t kDoubleClickPulseMs = 45;
+constexpr int32_t kDoubleClickGapMs = 50;
 
 int32_t effectDurationMs(Effect effect) {
     switch (effect) {
         case Effect::TICK:
         case Effect::TEXTURE_TICK:
-            return 10;
-        case Effect::POP:
-            return 15;
-        case Effect::CLICK:
-            return 20;
-        case Effect::THUD:
             return 25;
-        case Effect::DOUBLE_CLICK:
-        case Effect::HEAVY_CLICK:
+        case Effect::POP:
             return 35;
+        case Effect::CLICK:
+            return 45;
+        case Effect::THUD:
+            return 50;
+        case Effect::HEAVY_CLICK:
+            return 65;
+        case Effect::DOUBLE_CLICK:
+            return (kDoubleClickPulseMs * 2) + kDoubleClickGapMs;
         default:
             return 0;
     }
@@ -70,14 +76,16 @@ bool Vibrator::writeBrightness(int value) {
     return true;
 }
 
-void Vibrator::triggerLocked(int32_t timeoutMs,
+void Vibrator::triggerLocked(int32_t timeoutMs, bool doublePulse,
                              const std::shared_ptr<IVibratorCallback>& callback,
                              std::unique_lock<std::mutex>& lock) {
     mPendingDurationMs = timeoutMs;
+    mPendingDoublePulse = doublePulse;
     mCallback = callback;
     mActive = true;
     ++mGeneration;
-    writeBrightness(kVibratorOnLevel);
+    const int level = mAmplitudeLevel;
+    writeBrightness(level);
     lock.unlock();
     mCv.notify_one();
 }
@@ -92,15 +100,31 @@ void Vibrator::workerLoop() {
 
         const uint64_t myGen = mGeneration;
         const int32_t durationMs = mPendingDurationMs;
+        const bool doublePulse = mPendingDoublePulse;
+        const int level = mAmplitudeLevel;
         std::shared_ptr<IVibratorCallback> cb = mCallback;
 
-        const bool cancelled = mCv.wait_for(
-                lock, std::chrono::milliseconds(durationMs),
-                [this, myGen] { return mShutdown || mGeneration != myGen; });
+        auto cancelledFn = [this, myGen] { return mShutdown || mGeneration != myGen; };
+        bool cancelled = false;
+
+        if (doublePulse) {
+            cancelled = mCv.wait_for(lock, std::chrono::milliseconds(kDoubleClickPulseMs), cancelledFn);
+            if (!cancelled) {
+                writeBrightness(kVibratorOffLevel);
+                cancelled = mCv.wait_for(lock, std::chrono::milliseconds(kDoubleClickGapMs), cancelledFn);
+            }
+            if (!cancelled) {
+                writeBrightness(level);
+                cancelled = mCv.wait_for(lock, std::chrono::milliseconds(kDoubleClickPulseMs), cancelledFn);
+            }
+        } else {
+            cancelled = mCv.wait_for(lock, std::chrono::milliseconds(durationMs), cancelledFn);
+        }
 
         if (!cancelled && mGeneration == myGen) {
             writeBrightness(kVibratorOffLevel);
             mActive = false;
+            mPendingDoublePulse = false;
             mCallback.reset();
             if (cb != nullptr) {
                 lock.unlock();
@@ -112,13 +136,15 @@ void Vibrator::workerLoop() {
 }
 
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
-    *_aidl_return = 0;
+    *_aidl_return = IVibrator::CAP_ON_CALLBACK | IVibrator::CAP_PERFORM_CALLBACK |
+                    IVibrator::CAP_AMPLITUDE_CONTROL;
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::off() {
     std::lock_guard<std::mutex> lock(mMutex);
     mActive = false;
+    mPendingDoublePulse = false;
     ++mGeneration;
     mCallback.reset();
     const bool ok = writeBrightness(kVibratorOffLevel);
@@ -133,7 +159,7 @@ ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
         return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
     }
     std::unique_lock<std::mutex> lock(mMutex);
-    triggerLocked(timeoutMs, callback, lock);
+    triggerLocked(timeoutMs, false, callback, lock);
     return ndk::ScopedAStatus::ok();
 }
 
@@ -147,7 +173,7 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength /* strength *
     }
 
     std::unique_lock<std::mutex> lock(mMutex);
-    triggerLocked(durationMs, callback, lock);
+    triggerLocked(durationMs, effect == Effect::DOUBLE_CLICK, callback, lock);
     *_aidl_return = durationMs;
     return ndk::ScopedAStatus::ok();
 }
@@ -161,8 +187,20 @@ ndk::ScopedAStatus Vibrator::getSupportedEffects(std::vector<Effect>* _aidl_retu
     return ndk::ScopedAStatus::ok();
 }
 
-ndk::ScopedAStatus Vibrator::setAmplitude(float /* amplitude */) {
-    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+ndk::ScopedAStatus Vibrator::setAmplitude(float amplitude) {
+    if (amplitude <= 0.0f || amplitude > 1.0f || std::isnan(amplitude)) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+    }
+    const int level = std::clamp(
+            static_cast<int>(std::lround(kVibratorMinLevel +
+                                         amplitude * (kVibratorMaxLevel - kVibratorMinLevel))),
+            kVibratorMinLevel, kVibratorMaxLevel);
+    std::lock_guard<std::mutex> lock(mMutex);
+    mAmplitudeLevel = level;
+    if (mActive) {
+        writeBrightness(mAmplitudeLevel);
+    }
+    return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::setExternalControl(bool /* enabled */) {

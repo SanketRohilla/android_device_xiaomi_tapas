@@ -15,9 +15,69 @@
 
 # Device Nodes
 /dev/xiaomi-touch                                                        u:object_r:xiaomi_touch_device:s0
-/dev/st21nfc                                                             u:object_r:nfc_device:s0
 /dev/goodix_fp                                                           u:object_r:vendor_fingerprint_device:s0
 /dev/fpc1020                                                             u:object_r:vendor_fingerprint_device:s0
 
 # Sysfs Nodes
 /sys/class/leds/vibrator(/.*)?                                           u:object_r:sysfs_vibrator_tapas:s0
+# DMA-BUF QSEECom heap
+/dev/dma_heap/qcom,qseecom                                               u:object_r:vendor_dmabuf_qseecom_heap_device:s0
+/dev/dma_heap/qcom,qseecom-ta                                            u:object_r:vendor_dmabuf_qseecom_heap_device:s0
+/dev/dma_heap/qcom,system                                                u:object_r:dmabuf_system_heap_device:s0
+/dev/dma_heap/qcom,system-uncached                                       u:object_r:dmabuf_system_heap_device:s0
+/dev/dma_heap/qcom,display                                               u:object_r:vendor_dmabuf_display_heap_device:s0
+/dev/dma_heap/qcom,user-contig                                           u:object_r:vendor_dmabuf_user_contig_heap_device:s0
+
+# QTI / Stock Vendor HALs (OS2.0.210.0 naming alignment)
+/vendor/bin/hw/android\.hardware\.audio\.service_64                       u:object_r:hal_audio_default_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service_lc u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.drm-service\.widevine                   u:object_r:vendor_hal_drm_widevine_exec:s0
+/vendor/bin/hw/android\.hardware\.gnss-aidl-service-qti                   u:object_r:vendor_hal_gnss_qti_exec:s0
+/vendor/bin/hw/android\.hardware\.nfc@1\.2-service-st                     u:object_r:hal_nfc_default_exec:s0
+/vendor/bin/hw/android\.hardware\.security\.keymint-service-qti          u:object_r:vendor_hal_keymint_qti_exec:s0
+/vendor/bin/hw/android\.hardware\.thermal@2\.0-service\.qti-v2            u:object_r:hal_thermal_default_exec:s0
+/vendor/bin/hw/vendor\.qti\.hardware\.limits@1\.2-service                 u:object_r:vendor_hal_limits_qti_exec:s0
+/vendor/bin/hw/vendor\.qti\.hardware\.perf-hal-service                    u:object_r:vendor_hal_perf_default_exec:s0
+/vendor/bin/hw/vendor\.qti\.media\.c2audio@1\.0-service                   u:object_r:mediacodec_exec:s0
+/vendor/bin/thermal-engine-v2                                             u:object_r:vendor_thermal-engine_exec:s0
+# UFS BSG & SSD nodes for QSEECom GPT/SSD listeners
+/dev/0:0:0:[0-9]+                                                        u:object_r:vendor_bsg_device:s0
+/dev/block/platform/soc/4804000\.ufshc/by-name/ssd                      u:object_r:vendor_ssd_block_device:s0
+# VMMem library needed by gralloc sphal
+/(vendor|system/vendor)/lib(64)?/libvmmem\.so                            u:object_r:same_process_hal_file:s0
+# Xiaomi DisplayFeature HAL & Daemon
+/(vendor|system/vendor)/bin/displayfeature                                         u:object_r:vendor_displayfeature_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.displayfeature@1\.0-service u:object_r:vendor_hal_displayfeature_default_exec:s0
+/(vendor|system/vendor)/lib(64)?/libkernelmanager\.so                  u:object_r:same_process_hal_file:s0
+/vendor/bin/hw/android\.hardware\.camera\.provider@2\.4-service_64    u:object_r:hal_camera_default_exec:s0
+/vendor/bin/hw/android\.hardware\.sensors@2\.1-service\.multihal     u:object_r:hal_sensors_default_exec:s0
+/data/vendor/wlan_logs(/.*)?                                             u:object_r:vendor_wifi_vendor_log_data_file:s0
+
+# QTI background init shell & remoteproc/AGM device nodes
+/(vendor|system/vendor)/bin/init\.qti\.write\.sh                      u:object_r:vendor_qti_init_shell_bg_exec:s0
+/dev/remoteproc.*                                                        u:object_r:vendor_ssr_device:s0
+/dev/aud_pasthru_adsp                                                    u:object_r:vendor_agm_device:s0
+/dev/msm_audio_ion                                                       u:object_r:vendor_agm_device:s0
+
+# Goodix Fingerprint TEE/HAL data
+/data/vendor/goodix(/.*)?                                               u:object_r:fingerprint_vendor_data_file:s0
+
+# Xiaomi TouchFeature HAL
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hw\.touchfeature@1\.0-service u:object_r:vendor_hal_touchfeature_default_exec:s0
+
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.tapas   u:object_r:hal_power_default_exec:s0
+
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.tapas   u:object_r:hal_light_default_exec:s0
+/vendor/lib(64)?/libtapas_perfd_shim\.so    u:object_r:same_process_hal_file:s0
+/vendor/bin/hw/android\.hardware\.audio\.service\.tapas            u:object_r:hal_audio_default_exec:s0
+/(vendor|system/vendor)/lib(64)?/libalCFR\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libalLDC\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libalhLDC\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libalAILDC\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_beautyshot\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_dualcam_refocus_image\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_dualcam_refocus_video\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_hdr_detection\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_high_dynamic_range\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_low_light_hdr\.so   u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libarcsoft_supernight\.so   u:object_r:same_process_hal_file:s0

@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow vendor_wcnss_service vendor_wifi_vendor_log_data_file:dir create_dir_perms;
+allow vendor_wcnss_service vendor_wifi_vendor_log_data_file:file create_file_perms;
+set_prop(vendor_wcnss_service, vendor_wlanchip_prop)

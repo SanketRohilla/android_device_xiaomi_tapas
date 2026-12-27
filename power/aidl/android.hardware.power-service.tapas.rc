@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.power-hal-tapas /vendor/bin/hw/android.hardware.power-service.tapas
+    class hal
+    user root
+    group system readproc
+    priority -20
+
+on charger
+    start vendor.power-hal-tapas

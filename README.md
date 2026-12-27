@@ -1,6 +1,6 @@
 # Device configuration for Xiaomi Redmi Note 12 4G (`tapas` / `topaz`)
 
-Device tree for LineageOS 24.0 (Android 17) on the Xiaomi Redmi Note 12 4G (`tapas`, and `topaz` for NFC variants).
+Device tree for LineageOS 24.0 and custom Android 17 ROMs on the Xiaomi Redmi Note 12 4G (`tapas`, and `topaz` for NFC variants).
 
 ## Specs
 
@@ -10,9 +10,9 @@ Device tree for LineageOS 24.0 (Android 17) on the Xiaomi Redmi Note 12 4G (`tap
 - **Battery:** 5000 mAh
 - **Kernel:** Linux 7.3 (`cronoxremix-7.3.11`)
 
-## Setup & Build
+## Build
 
-Add [`local_manifests/tapas.xml`](local_manifests/tapas.xml) to `.repo/local_manifests/` before running `repo sync`:
+Copy [`local_manifests/tapas.xml`](local_manifests/tapas.xml) to `.repo/local_manifests/` and run `repo sync`:
 
 ```bash
 source build/envsetup.sh
@@ -20,6 +20,4 @@ breakfast tapas
 m bacon
 ```
 
-You can also use [`scripts/build_lineage24.sh`](scripts/build_lineage24.sh) (`--sync-only`, `--validate-only`, or `--full`).
-
-To port to another ROM, duplicate [`lineage_tapas.mk`](lineage_tapas.mk), update `AndroidProducts.mk`, and swap out the Lineage makefile/packages there (`device.mk` and `BoardConfig.mk` are kept generic).
+To port to another Android 17 ROM, duplicate [`lineage_tapas.mk`](lineage_tapas.mk), update `AndroidProducts.mk`, and point it at the target ROM common makefile (`device.mk` and `BoardConfig.mk` are kept ROM-agnostic).

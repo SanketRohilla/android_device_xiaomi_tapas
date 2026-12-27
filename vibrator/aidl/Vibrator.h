@@ -59,7 +59,8 @@ class Vibrator : public BnVibrator {
 
   private:
     bool writeBrightness(int value);
-    void triggerLocked(int32_t timeoutMs, const std::shared_ptr<IVibratorCallback>& callback,
+    void triggerLocked(int32_t timeoutMs, bool doublePulse,
+                       const std::shared_ptr<IVibratorCallback>& callback,
                        std::unique_lock<std::mutex>& lock);
     void workerLoop();
 
@@ -68,8 +69,10 @@ class Vibrator : public BnVibrator {
     std::thread mWorker;
     bool mShutdown = false;
     bool mActive = false;
+    bool mPendingDoublePulse = false;
     uint64_t mGeneration = 0;
     int32_t mPendingDurationMs = 0;
+    int mAmplitudeLevel = 100;
     std::shared_ptr<IVibratorCallback> mCallback;
 };
 

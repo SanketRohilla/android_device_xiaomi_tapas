@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+DisplayFeatureControl                                                    u:object_r:vendor_displayfeature_vndservice:s0
+vendor.qti.data.nwmgr.INwMgr                                             u:object_r:vendor_cnd_vndservice:s0
+vendor.qti.gnss.xtra.ILocAidlXtraService                                 u:object_r:vendor_location_vndservice:s0

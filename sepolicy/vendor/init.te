@@ -1,0 +1,6 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow init sysfs_vibrator_tapas:file { w_file_perms setattr };

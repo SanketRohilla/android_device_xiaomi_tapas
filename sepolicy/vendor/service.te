@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_hal_dataconnection_service, hal_service_type, service_manager_type;
+type vendor_hal_vnddisplayconfig_service, hal_service_type, service_manager_type;

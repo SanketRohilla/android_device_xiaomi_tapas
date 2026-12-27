@@ -1,0 +1,27 @@
+//
+// SPDX-FileCopyrightText: 2026 TeamRemixReborn
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libcodec2_hidl_shim",
+    vendor: true,
+    compile_multilib: "both",
+    srcs: ["codec2_hidl_shim.cpp"],
+    cflags: [
+        "-DNO_BINDER",
+        "-Wall",
+        "-Werror",
+    ],
+    header_libs: [
+        "libcodec2_vndk_headers",
+    ],
+    shared_libs: [
+        "android.hardware.graphics.bufferqueue@1.0",
+        "libcodec2",
+        "libcodec2_vndk",
+        "libhidlbase",
+        "libstagefright_bufferqueue_helper",
+        "libutils",
+    ],
+}

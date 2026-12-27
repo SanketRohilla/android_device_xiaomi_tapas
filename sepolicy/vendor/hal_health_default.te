@@ -7,3 +7,4 @@ allow hal_health_default sysfs_qcom_battery_tapas:dir r_dir_perms;
 allow hal_health_default sysfs_qcom_battery_tapas:{ file lnk_file } rw_file_perms;
 allow hal_health_default sysfs_batteryinfo:dir r_dir_perms;
 allow hal_health_default sysfs_batteryinfo:file r_file_perms;
+get_prop(hal_health_default, vendor_soc_name_prop)

@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_displayfeature_vndservice, vndservice_manager_type;
+type vendor_cnd_vndservice, vndservice_manager_type;
+type vendor_location_vndservice, vndservice_manager_type;

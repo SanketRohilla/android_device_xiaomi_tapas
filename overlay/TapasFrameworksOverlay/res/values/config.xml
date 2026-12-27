@@ -9,8 +9,11 @@
     <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">M 504,18 L 504,84 L 576,84 L 576,18 Z</string>
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 
+    <!-- Software navigation bar -->
+    <bool name="config_showNavigationBar">true</bool>
+
     <!-- Display refresh rate (60Hz default / 120Hz peak AMOLED) -->
-    <integer name="config_defaultRefreshRate">60</integer>
+    <integer name="config_defaultRefreshRate">0</integer>
     <integer name="config_defaultPeakRefreshRate">120</integer>
 
     <!-- AOD & Double Tap to Wake -->
@@ -19,6 +22,9 @@
 
     <!-- Side-mounted fingerprint sensor -->
     <bool name="config_is_powerbutton_fps">true</bool>
+    <string-array name="config_biometric_sensors" translatable="false">
+        <item>0:2:15</item>
+    </string-array>
 
     <!-- IWLAN service bindings (from stock FrameworksResTarget_Vendor) -->
     <string name="config_qualified_networks_service_package" translatable="false">vendor.qti.iwlan</string>
@@ -26,10 +32,10 @@
     <string name="config_wlan_network_service_package" translatable="false">vendor.qti.iwlan</string>
 
     <!-- Screen brightness & debounce bounds (Samsung AMOLED 450 nit typical / HBM panel) -->
-    <item name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.0035</item>
-    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.15</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.015</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.18</item>
     <item name="config_screenBrightnessSettingMaximumFloat" type="dimen">1.0</item>
-    <item name="config_screenBrightnessDimFloat" type="dimen">0.0035</item>
+    <item name="config_screenBrightnessDimFloat" type="dimen">0.015</item>
     <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
     <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
 
@@ -69,4 +75,7 @@
         <item>600.0</item>
         <item>700.0</item>
     </array>
+
+    <!-- Disable heavy GPU blur expansion on Adreno 610 for 120Hz fluidity -->
+    <bool name="config_enableBlurExpansion">false</bool>
 </resources>

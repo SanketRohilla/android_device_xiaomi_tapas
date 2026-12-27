@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+vndbinder_use(vendor_location)
+add_service(vendor_location, vendor_location_vndservice)
+allow vendor_location vendor_location_vndservice:service_manager find;

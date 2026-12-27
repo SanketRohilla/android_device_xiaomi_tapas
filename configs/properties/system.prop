@@ -3,8 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-ro.adb.secure=1
 ro.charger.enable_suspend=1
 ro.incremental.enable=yes
 persist.sys.fuse.passthrough.enable=true
 debug.hwui.skia_atrace_enabled=false
+media.settings.xml=/vendor/etc/media_profiles_khaje_v0.xml
+persist.dbg.ims_volte_enable=1
+ro.nfc.port=I2C
+debug.stagefright.c2inputsurface=-1

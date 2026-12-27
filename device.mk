@@ -13,6 +13,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -30,6 +31,7 @@ AB_OTA_PARTITIONS += \
     init_boot \
     odm \
     product \
+    recovery \
     system \
     system_ext \
     vbmeta \
@@ -48,10 +50,13 @@ PRODUCT_PACKAGES += \
 
 # Soong config & namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    hardware/qcom-caf/wlan \
+    hardware/qcom-caf/wlan/qcwcn
 
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
-$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
+$(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
+$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
 
 # Open-Source AIDL / QTI HALs
 PRODUCT_PACKAGES += \
@@ -59,22 +64,49 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti.recovery \
     android.hardware.bluetooth.audio-impl \
     audio.bluetooth.default \
+    audio.r_submix.default \
+    audio.usb.default \
+    libtapas_perfd_shim \
     android.hardware.drm-service.clearkey \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery \
     android.hardware.ir-service.example \
-    android.hardware.power-service-qti \
+    android.hardware.power-service.tapas \
+    android.hardware.light-service.tapas \
+    android.hardware.audio.service.tapas \
+    android.hardware.audio@7.0-impl \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.soundtrigger@2.3-impl \
     android.hardware.usb-service.qti \
     android.hardware.usb.gadget-service.qti \
     usb_compositions.conf \
     android.hardware.vibrator-service.tapas \
     android.hardware.wifi-service \
-    vendor.qti.hardware.memtrack-service
+    hostapd \
+    wpa_supplicant \
+    wpa_supplicant.conf \
+    vendor.qti.hardware.memtrack-service \
+    vndservicemanager
+
+# Firmware / DSP / BT Mountpoints
+PRODUCT_PACKAGES += \
+    vendor_bt_firmware_mountpoint \
+    vendor_dsp_mountpoint \
+    vendor_firmware_mnt_mountpoint
 
 # Fstab
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/display_id_4630946444529356673.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946444529356673.xml \
     $(LOCAL_PATH)/configs/fstab.default:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.default \
-    $(LOCAL_PATH)/configs/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default
+    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
+    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(LOCAL_PATH)/configs/audio/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_policy_configuration.xml \
+    $(LOCAL_PATH)/configs/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml \
+    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    $(LOCAL_PATH)/configs/media/media_codecs_khaje_v0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_khaje_v0.xml \
+    $(LOCAL_PATH)/configs/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
+    $(LOCAL_PATH)/init/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc
 
 # Init
 PRODUCT_COPY_FILES += \
@@ -169,10 +201,20 @@ PRODUCT_PACKAGES += \
     TapasTelephonyOverlay \
     TapasWifiOverlay
 
+# QTI Telephony / IMS Extensions (vendor/codeaurora/telephony)
+PRODUCT_PACKAGES += \
+    extphonelib \
+    extphonelib.xml \
+    ims-ext-common \
+    ims_ext_common.xml \
+    qti_telephony_hidl_wrapper.xml \
+    qti_telephony_utils.xml
+
 # Compat & Shims
 PRODUCT_PACKAGES += \
     libcrypto-v33 \
     libmisight_shim \
+    libcodec2_hidl_shim \
     libssl-v33 \
     libstagefright_foundation-v33 \
     libtinyxml2-v34 \
@@ -184,3 +226,21 @@ PRODUCT_PACKAGES += \
 
 # Proprietary Vendor Tree
 $(call inherit-product-if-exists, vendor/xiaomi/tapas/tapas-vendor.mk)
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/bootctrl \
+    vendor/qcom/opensource/commonsys-intf/display
+
+PRODUCT_COPY_FILES += \
+    device/xiaomi/tapas-kernel/dtb.img:dtb.img
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-qti-system-ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-qti-system-ext.xml
+
+# Dolby Atmos & Spatial Audio
+$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
+
+# MiuiCamera (opt-in)
+ifeq ($(TARGET_USES_MIUI_CAMERA),true)
+$(call inherit-product-if-exists, device/xiaomi/tapas-miuicamera/device.mk)
+endif

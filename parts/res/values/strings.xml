@@ -46,4 +46,11 @@
     <string name="clear_speaker_enable_title">Play Cleaning Tone</string>
     <string name="clear_speaker_enable_summary">Temporarily sets media volume to maximum for 30 seconds</string>
     <string name="clear_speaker_footer">Place the device with the speaker facing downward. Playback stops automatically after 30 seconds or when leaving this screen.</string>
+
+    <!-- KProfiles -->
+    <string name="kprofiles_title">KProfiles</string>
+    <string name="kprofiles_summary">Kernel performance profile mode (Disabled / Battery / Balanced / Performance)</string>
+    <string name="kprofiles_mode_title">Active Profile</string>
+    <string name="kprofiles_unsupported_summary">Kernel KProfiles sysfs node is not exposed by the active kernel</string>
+    <string name="kprofiles_unsupported_short">Unavailable</string>
 </resources>

@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+vndbinder_use(vendor_cnd)
+allow vendor_cnd vendor_cnd_vndservice:service_manager find;
+dontaudit vendor_cnd hal_wifi_supplicant_service:service_manager find;

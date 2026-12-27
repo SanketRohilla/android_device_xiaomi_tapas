@@ -23,4 +23,17 @@
         <item>Navigation (19)</item>
         <item>High Performance (20)</item>
     </string-array>
+
+    <string-array name="kprofiles_entries">
+        <item>Disabled (0)</item>
+        <item>Battery (1)</item>
+        <item>Balanced (2)</item>
+        <item>Performance (3)</item>
+    </string-array>
+    <string-array name="kprofiles_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

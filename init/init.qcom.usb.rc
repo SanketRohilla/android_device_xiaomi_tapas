@@ -66,7 +66,6 @@ on charger
     mkdir /config/usb_gadget/g1/configs/b.1 0770
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770
     write /config/usb_gadget/g1/configs/b.1/MaxPower 900
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qcom.usb.sh
     write /config/usb_gadget/g1/strings/0x409/product ${vendor.usb.product_string}
     setprop sys.usb.config 0
     setprop sys.usb.controller ${vendor.usb.controller}
@@ -75,10 +74,28 @@ on charger
 
 on post-fs-data
     mount configfs none /config
-    mkdir /config/usb_gadget/g1 0770
-    mkdir /config/usb_gadget/g2 0770
-    mkdir /config/usb_gadget/g1/strings/0x409 0770
-    mkdir /config/usb_gadget/g2/strings/0x409 0770
+    chown system usb /config/usb_gadget/
+    mkdir /config/usb_gadget/g1 0770 system usb
+    chown system usb /config/usb_gadget/g1/UDC
+    chown system usb /config/usb_gadget/g1/bDeviceClass
+    chown system usb /config/usb_gadget/g1/bDeviceProtocol
+    chown system usb /config/usb_gadget/g1/bDeviceSubClass
+    chown system usb /config/usb_gadget/g1/bMaxPacketSize0
+    chown system usb /config/usb_gadget/g1/bcdDevice
+    chown system usb /config/usb_gadget/g1/bcdUSB
+    chown system usb /config/usb_gadget/g1/configs
+    chown system usb /config/usb_gadget/g1/functions
+    chown system usb /config/usb_gadget/g1/idProduct
+    chown system usb /config/usb_gadget/g1/idVendor
+    chown system usb /config/usb_gadget/g1/max_speed
+    chown system usb /config/usb_gadget/g1/os_desc
+    chown system usb /config/usb_gadget/g1/strings
+    mkdir /config/usb_gadget/g1/strings/0x409 0770 system usb
+    chown system usb /config/usb_gadget/g1/strings/0x409/manufacturer
+    chown system usb /config/usb_gadget/g1/strings/0x409/product
+    chown system usb /config/usb_gadget/g1/strings/0x409/serialnumber
+    mkdir /config/usb_gadget/g2 0770 system usb
+    mkdir /config/usb_gadget/g2/strings/0x409 0770 system usb
     write /config/usb_gadget/g1/bcdUSB 0x0200
     write /config/usb_gadget/g2/bcdUSB 0x0200
     write /config/usb_gadget/g1/os_desc/use 1
@@ -86,42 +103,62 @@ on post-fs-data
     write /config/usb_gadget/g2/strings/0x409/serialnumber ${ro.serialno}
     write /config/usb_gadget/g1/strings/0x409/manufacturer ${ro.product.manufacturer}
     write /config/usb_gadget/g2/strings/0x409/manufacturer ${ro.product.manufacturer}
-    mkdir /config/usb_gadget/g1/functions/mass_storage.0
-    mkdir /config/usb_gadget/g1/functions/mtp.gs0
-    mkdir /config/usb_gadget/g1/functions/ptp.gs1
-    mkdir /config/usb_gadget/g1/functions/accessory.gs2
-    mkdir /config/usb_gadget/g1/functions/audio_source.gs3
-    mkdir /config/usb_gadget/g1/functions/midi.gs5
-    mkdir /config/usb_gadget/g1/functions/ffs.adb
-    mkdir /config/usb_gadget/g1/functions/ffs.diag
-    mkdir /config/usb_gadget/g1/functions/ffs.diag_mdm
-    mkdir /config/usb_gadget/g1/functions/ffs.diag_mdm2
-    mkdir /config/usb_gadget/g1/functions/diag.diag
-    mkdir /config/usb_gadget/g1/functions/diag.diag_mdm
-    mkdir /config/usb_gadget/g1/functions/diag.diag_mdm2
-    mkdir /config/usb_gadget/g1/functions/cser.dun.0
-    mkdir /config/usb_gadget/g1/functions/cser.nmea.1
-    mkdir /config/usb_gadget/g1/functions/cser.dun.2
-    mkdir /config/usb_gadget/g1/functions/gsi.rmnet
-    mkdir /config/usb_gadget/g1/functions/gsi.rndis
-    mkdir /config/usb_gadget/g1/functions/gsi.dpl
-    mkdir /config/usb_gadget/g1/functions/qdss.qdss
-    mkdir /config/usb_gadget/g1/functions/qdss.qdss_mdm
-    mkdir /config/usb_gadget/g1/functions/qdss.qdss_sw
-    mkdir /config/usb_gadget/g1/functions/rndis_bam.rndis
-    mkdir /config/usb_gadget/g1/functions/rndis.rndis
-    mkdir /config/usb_gadget/g1/functions/rmnet_bam.rmnet
-    mkdir /config/usb_gadget/g1/functions/rmnet_bam.dpl
-    mkdir /config/usb_gadget/g1/functions/rmnet_bam.rmnet_bam_dmux
-    mkdir /config/usb_gadget/g1/functions/rmnet_bam.dpl_bam_dmux
-    mkdir /config/usb_gadget/g1/functions/ncm.0
-    mkdir /config/usb_gadget/g1/functions/ccid.ccid
-    mkdir /config/usb_gadget/g1/functions/uac2.0
-    mkdir /config/usb_gadget/g1/functions/uvc.0
-    mkdir /config/usb_gadget/g1/configs/b.1 0770
-    mkdir /config/usb_gadget/g2/configs/b.1 0770
-    mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770
-    mkdir /config/usb_gadget/g2/configs/b.1/strings/0x409 0770
+    mkdir /config/usb_gadget/g1/functions/mass_storage.0 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/mtp.gs0 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/ptp.gs1 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/accessory.gs2 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/audio_source.gs3 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/midi.gs5 0770 system usb
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/buflen
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/id
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/in_ports
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/index
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/out_ports
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/qlen
+    mkdir /config/usb_gadget/g1/functions/ffs.adb 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/ffs.diag 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/ffs.diag_mdm 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/ffs.diag_mdm2 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/diag.diag 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/diag.diag_mdm 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/diag.diag_mdm2 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/cser.dun.0 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/cser.nmea.1 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/cser.dun.2 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/gsi.rmnet 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/gsi.rndis 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/gsi.dpl 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rndis.gs4 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/qdss.qdss 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/qdss.qdss_mdm 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/qdss.qdss_sw 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rndis_bam.rndis 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rndis.rndis 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rmnet_bam.rmnet 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rmnet_bam.dpl 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rmnet_bam.rmnet_bam_dmux 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/rmnet_bam.dpl_bam_dmux 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/ncm.0 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/ncm.gs6 0770 system usb
+    chown system usb /config/usb_gadget/g1/functions/ncm.gs6/host_addr
+    chown system usb /config/usb_gadget/g1/functions/ncm.gs6/ifname
+    chown system usb /config/usb_gadget/g1/functions/ncm.gs6/os_desc
+    chown system usb /config/usb_gadget/g1/functions/ncm.gs6/dev_addr
+    mkdir /config/usb_gadget/g1/functions/ccid.ccid 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/uac2.0 0770 system usb
+    mkdir /config/usb_gadget/g1/functions/uvc.0 0770 system usb
+    mkdir /config/usb_gadget/g1/configs/b.1 0770 system usb
+    chown system usb /config/usb_gadget/g1/configs/b.1/MaxPower
+    chown system usb /config/usb_gadget/g1/configs/b.1/bmAttributes
+    chown system usb /config/usb_gadget/g1/configs/b.1/strings
+    chown system usb /config/usb_gadget/g1/os_desc/b.1
+    chown system usb /config/usb_gadget/g1/os_desc/b_vendor_code
+    chown system usb /config/usb_gadget/g1/os_desc/qw_sign
+    chown system usb /config/usb_gadget/g1/os_desc/use
+    mkdir /config/usb_gadget/g2/configs/b.1 0770 system usb
+    mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770 system usb
+    chown system usb /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration
+    mkdir /config/usb_gadget/g2/configs/b.1/strings/0x409 0770 system usb
     write /config/usb_gadget/g1/configs/b.1/MaxPower 900
     write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1
     write /config/usb_gadget/g1/os_desc/qw_sign "MSFT100"
@@ -136,39 +173,49 @@ on post-fs-data
     mkdir /dev/ffs-diag-2 0770 shell system
     mount functionfs diag_mdm2 /dev/ffs-diag-2 uid=2000,gid=1000,rmode=0770,fmode=0660,no_disconnect=1
     setprop sys.usb.mtp.device_type 3
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qcom.usb.sh
     write /config/usb_gadget/g1/strings/0x409/product ${vendor.usb.product_string}
     write /config/usb_gadget/g2/strings/0x409/product ${vendor.usb.product_string}
 
 on post-fs-data && property:vendor.usb.use_ffs_mtp=1
-   mkdir /config/usb_gadget/g1/functions/ffs.mtp
-   mkdir /config/usb_gadget/g1/functions/ffs.ptp
+   mkdir /config/usb_gadget/g1/functions/ffs.mtp 0770 system usb
+   mkdir /config/usb_gadget/g1/functions/ffs.ptp 0770 system usb
    mkdir /dev/usb-ffs/mtp 0770 mtp mtp
    mount functionfs mtp /dev/usb-ffs/mtp rmode=0770,fmode=0660,uid=1024,gid=1024,no_disconnect=1
    mkdir /dev/usb-ffs/ptp 0770 mtp mtp
    mount functionfs ptp /dev/usb-ffs/ptp rmode=0770,fmode=0660,uid=1024,gid=1024,no_disconnect=1
 
+on init
+    setprop sys.usb.controller 4e00000.dwc3
+
 on boot
-    setprop sys.usb.config ${persist.vendor.usb.config}
+    setprop sys.usb.controller 4e00000.dwc3
 
 on boot && property:vendor.usb.use_gadget_hal=1
-   setprop sys.usb.configfs 2
+    setprop sys.usb.controller ${vendor.usb.controller}
+    setprop sys.usb.configfs 2
+
+on boot && property:vendor.usb.use_gadget_hal=0
+    setprop sys.usb.configfs 1
 
 on property:sys.usb.config=* && property:sys.usb.configfs=2
-   setprop vendor.usb.config ${sys.usb.config}
+    setprop vendor.usb.config ${sys.usb.config}
 
 on property:vendor.usb.config=* && property:sys.usb.configfs=2
-   start usbd
+    start usbd
 
-on property:vendor.usb.controller=* && property:vendor.usb.use_gadget_hal=0
-   setprop sys.usb.controller ${vendor.usb.controller}
-   setprop sys.usb.configfs 1
+on property:sys.usb.configfs=1 && property:sys.usb.config=adb
+    write /config/usb_gadget/g1/idVendor 0x18d1
+    write /config/usb_gadget/g1/idProduct 0x4EE7
+    start adbd
 
-on property:persist.vendor.usb.config=* && property:vendor.usb.use_gadget_hal=0
-    setprop persist.sys.usb.config ${persist.vendor.usb.config}
+on property:sys.usb.configfs=1 && property:sys.usb.config=mtp
+    write /config/usb_gadget/g1/idVendor 0x2717
+    write /config/usb_gadget/g1/idProduct 0xFF40
 
-on boot && property:ro.boot.usbconfigfs=true
-        setprop sys.usb.configfs 1
+on property:sys.usb.configfs=1 && property:sys.usb.config=mtp,adb
+    write /config/usb_gadget/g1/idVendor 0x2717
+    write /config/usb_gadget/g1/idProduct 0xFF48
+    start adbd
 
 #
 # USB compositions

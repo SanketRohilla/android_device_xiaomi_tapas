@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow vendor_qti_init_shell vendor_sysfs_kgsl:file w_file_perms;
+allow vendor_qti_init_shell sysfs_ufs_tapas:file w_file_perms;
+allow vendor_qti_init_shell sysfs_transparent_hugepage:file w_file_perms;
+allow vendor_qti_init_shell vendor_proc_walt:dir r_dir_perms;
+allow vendor_qti_init_shell vendor_proc_walt:file rw_file_perms;

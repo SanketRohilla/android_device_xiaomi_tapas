@@ -7,3 +7,7 @@ type sysfs_vibrator_tapas, sysfs_type, fs_type;
 type sysfs_fp_tapas, sysfs_type, fs_type;
 type sysfs_lru_gen_min_ttl, sysfs_type, fs_type;
 type sysfs_ufs_tapas, sysfs_type, fs_type;
+type vendor_sysfs_boot_cdsp, sysfs_type, fs_type;
+type vendor_sysfs_boot_cvp, sysfs_type, fs_type;
+
+type vendor_proc_walt, fs_type, proc_type;

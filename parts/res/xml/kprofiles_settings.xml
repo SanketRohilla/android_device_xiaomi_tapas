@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 TeamRemixReborn
+    SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference
+        android:defaultValue="0"
+        android:entries="@array/kprofiles_entries"
+        android:entryValues="@array/kprofiles_values"
+        android:key="kprofiles_mode"
+        android:title="@string/kprofiles_mode_title" />
+</PreferenceScreen>

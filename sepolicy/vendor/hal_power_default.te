@@ -1,0 +1,20 @@
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+allow hal_power_default vendor_hal_vnddisplayconfig_service:service_manager find;
+binder_call(hal_power_default, hal_graphics_composer_default)
+
+hwbinder_use(hal_power_default)
+get_prop(hal_power_default, hwservicemanager_prop)
+
+allow hal_power_default sysfs_devices_system_cpu:dir r_dir_perms;
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+allow hal_power_default vendor_sysfs_kgsl:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
+allow hal_power_default cgroup:dir r_dir_perms;
+allow hal_power_default cgroup:file rw_file_perms;
+allow hal_power_default cgroup_v2:dir r_dir_perms;
+allow hal_power_default cgroup_v2:file rw_file_perms;
+allow hal_power_default vendor_proc_walt:dir r_dir_perms;
+allow hal_power_default vendor_proc_walt:file rw_file_perms;

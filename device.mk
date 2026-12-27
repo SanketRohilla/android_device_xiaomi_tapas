@@ -67,6 +67,7 @@ PRODUCT_PACKAGES += \
     audio.r_submix.default \
     audio.usb.default \
     libtapas_perfd_shim \
+    libqti-perfd-client \
     android.hardware.drm-service.clearkey \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery \

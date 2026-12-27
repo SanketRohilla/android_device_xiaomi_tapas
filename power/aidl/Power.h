@@ -66,6 +66,12 @@ class Power : public BnPower {
         int waltBoost = -1;
         int64_t gpuMin = -1;
         int64_t ddrMin = -1;
+        bool idleSynced = false;
+    };
+
+    struct SessionVote {
+        int32_t uclamp = 0;
+        std::chrono::steady_clock::time_point expiry{};
     };
 
     void workerLoop();
@@ -91,7 +97,7 @@ class Power : public BnPower {
     std::chrono::steady_clock::time_point mAudioCameraExpiry{};
 
     uint64_t mNextSessionId = 1;
-    std::unordered_map<uint64_t, int32_t> mSessionUclamp;
+    std::unordered_map<uint64_t, SessionVote> mSessionUclamp;
 
     SysfsCache mLast;
 };

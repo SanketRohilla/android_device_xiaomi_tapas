@@ -62,6 +62,7 @@ constexpr int64_t kDdrMinLaunch = 1804000;
 constexpr int kDefaultInteractionMs = 800;
 constexpr int kMaxBoostMs = 3000;
 constexpr int kLaunchWatchdogMs = 2000;
+constexpr int kSessionVoteTtlMs = 500;
 
 }  // namespace
 
@@ -114,6 +115,15 @@ void Power::workerLoop() {
         consider(mAudioCameraExpiry);
         consider(mLaunchExpiry, &mLaunch);
 
+        for (auto it = mSessionUclamp.begin(); it != mSessionUclamp.end();) {
+            if (it->second.expiry <= now) {
+                it = mSessionUclamp.erase(it);
+            } else {
+                consider(it->second.expiry);
+                ++it;
+            }
+        }
+
         applyPolicyLocked();
 
         if (hasExpiry) {
@@ -132,17 +142,19 @@ void Power::applyPolicyLocked() {
     const bool extraBoostActive = (mAudioCameraExpiry > now);
 
     int32_t sessionMaxUclamp = 0;
-    for (const auto& [id, val] : mSessionUclamp) {
+    for (const auto& [id, vote] : mSessionUclamp) {
         (void)id;
-        sessionMaxUclamp = std::max(sessionMaxUclamp, val);
+        if (vote.expiry > now) {
+            sessionMaxUclamp = std::max(sessionMaxUclamp, vote.uclamp);
+        }
     }
 
     int p0Min = kLittleMinIdle;
     int p0Max = kLittleMaxDefault;
     int p4Min = kBigMinIdle;
     int p4Max = kBigMaxDefault;
-    int uclampMin = (mInteractive && !mLowPower) ? 10 : 0;
-    int latSens = mInteractive ? 1 : 0;
+    int uclampMin = 0;
+    int latSens = 0;
     int waltBoost = 0;
     int64_t gpuMin = kGpuMinIdle;
     int64_t ddrMin = kDdrMinIdle;
@@ -184,13 +196,19 @@ void Power::applyPolicyLocked() {
         gpuMin = std::max(gpuMin, kGpuMinInteract);
         ddrMin = std::max(ddrMin, kDdrMinInteract);
         uclampMin = std::max(uclampMin, 30);
+        latSens = 1;
         if (displayImminent || sessionMaxUclamp >= 30) {
             waltBoost = 1;
         }
     }
 
+    if (mFixedPerf || launchActive || mExpensiveRendering || mGame) {
+        latSens = 1;
+    }
+
     if (mInteractive && !mLowPower && sessionMaxUclamp > 0) {
         uclampMin = std::max(uclampMin, sessionMaxUclamp);
+        latSens = 1;
         if (sessionMaxUclamp >= 35) {
             p0Min = std::max(p0Min, kLittleMinInteract);
             p4Min = std::max(p4Min, kBigMinInteract);
@@ -203,21 +221,26 @@ void Power::applyPolicyLocked() {
     p0Min = std::min(p0Min, p0Max);
     p4Min = std::min(p4Min, p4Max);
 
+    const bool isIdle = !mFixedPerf && !launchActive && !mExpensiveRendering && !mGame &&
+                        !interactActive && !extraBoostActive && (sessionMaxUclamp == 0);
+    const bool forceIdleSync = isIdle && !mLast.idleSynced;
+
     if (mLast.policy0Max != p0Max) {
         if (writeNode(kPolicy0MaxPath, std::to_string(p0Max))) mLast.policy0Max = p0Max;
     }
-    if (mLast.policy0Min != p0Min) {
+    if (forceIdleSync || mLast.policy0Min != p0Min) {
         if (writeNode(kPolicy0MinPath, std::to_string(p0Min))) mLast.policy0Min = p0Min;
     }
     if (mLast.policy4Max != p4Max) {
         if (writeNode(kPolicy4MaxPath, std::to_string(p4Max))) mLast.policy4Max = p4Max;
     }
-    if (mLast.policy4Min != p4Min) {
+    if (forceIdleSync || mLast.policy4Min != p4Min) {
         if (writeNode(kPolicy4MinPath, std::to_string(p4Min))) mLast.policy4Min = p4Min;
     }
-    if (mLast.uclampMin != uclampMin) {
+    if (forceIdleSync || mLast.uclampMin != uclampMin) {
         if (writeNode(kUclampMinPath, std::to_string(uclampMin))) mLast.uclampMin = uclampMin;
     }
+    mLast.idleSynced = isIdle;
     if (mLast.latencySensitive != latSens) {
         if (writeNode(kLatencySensPath, std::to_string(latSens))) mLast.latencySensitive = latSens;
     }
@@ -470,8 +493,15 @@ void Power::notifyRenderFrame(bool spike) {
 
 void Power::updateSessionVote(uint64_t sessionId, int32_t uclampMin) {
     std::lock_guard<std::mutex> lock(mLock);
-    mSessionUclamp[sessionId] = uclampMin;
+    if (uclampMin <= 0) {
+        mSessionUclamp.erase(sessionId);
+    } else {
+        mSessionUclamp[sessionId] = {
+                uclampMin,
+                std::chrono::steady_clock::now() + std::chrono::milliseconds(kSessionVoteTtlMs)};
+    }
     applyPolicyLocked();
+    mCv.notify_all();
 }
 
 void Power::removeSession(uint64_t sessionId) {

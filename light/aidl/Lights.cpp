@@ -40,7 +40,6 @@ Lights::Lights() : mMaxBrightness(kDefaultMaxBrightness) {
             .id = kBacklightId,
             .ordinal = 0,
             .type = LightType::BACKLIGHT,
-            .minUpdatePeriodMillis = 0,
     });
 }
 
@@ -76,8 +75,5 @@ ndk::ScopedAStatus Lights::getLights(std::vector<HwLight>* _aidl_return) {
     return ndk::ScopedAStatus::ok();
 }
 
-ndk::ScopedAStatus Lights::setLightEffects(const std::vector<HwLightEffect>&) {
-    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
-}
 
 }  // namespace aidl::android::hardware::light

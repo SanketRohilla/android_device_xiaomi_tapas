@@ -4,7 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/voltage_tapas.mk \
     $(LOCAL_DIR)/lineage_tapas.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_tapas-userdebug
+    voltage_tapas-cp2a-userdebug \
+    lineage_tapas-cp2a-userdebug

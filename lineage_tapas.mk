@@ -3,20 +3,20 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit from tapas device
 TARGET_USES_MIUI_CAMERA := true
 WITH_GMS := true
+AXION_MAINTAINER := SanketRohilla-TeamRemixReborn
+AXION_PROCESSOR := Snapdragon_685
+AXION_CAMERA_REAR_INFO := 50MP+8MP+2MP
+AXION_CAMERA_FRONT_INFO := 13MP
 
 $(call inherit-product, device/xiaomi/tapas/device.mk)
 
-# Inherit some common Lineage stuff.
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_phone.mk)
 
-# LineageSDK-specific RRO overlay, Lineage Lights & Lineage Health (kept out of device.mk for multi-ROM portability)
 PRODUCT_PACKAGES += \
     TapasLineageSDKOverlay \
     vendor.lineage.health-service.default
@@ -36,5 +36,3 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="tapas_global-user 15 AQ3A.240829.003 OS2.0.210.0.VMTMIXM release-keys" \
     BuildFingerprint=Redmi/tapas_global/tapas:15/AQ3A.240829.003/OS2.0.210.0.VMTMIXM:user/release-keys
-
-PRODUCT_PRODUCT_PROPERTIES += \

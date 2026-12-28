@@ -482,6 +482,14 @@ ScopedAStatus Power::sendCompositionUpdate(const CompositionUpdate&) {
     return ScopedAStatus::ok();
 }
 
+ScopedAStatus Power::setNodeCeiling(const std::string&, int64_t, int64_t) {
+    return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ScopedAStatus Power::clearNodeCeiling(const std::string&) {
+    return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
 void Power::notifyRenderFrame(bool spike) {
     std::lock_guard<std::mutex> lock(mLock);
     const auto now = std::chrono::steady_clock::now();

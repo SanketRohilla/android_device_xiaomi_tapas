@@ -1,0 +1,2 @@
+AxionOS 2.9 NOESIS (lineage-23.2, bp4a) notes:
+- Provided libssl-v33.so (32/64) from stock vndk_apex/33/lib*/libssl.so with patchelf --set-soname libssl-v33.so --replace-needed libcrypto.so libcrypto-v33.so in hardware/lineage/compat/vndk/v33/arm{,64}/libssl-v33.so

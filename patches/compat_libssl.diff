@@ -1,0 +1,27 @@
+diff --git a/Android.bp b/Android.bp
+index 8d947da..e1bafab 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -1050,3 +1050,22 @@ java_library {
+         "frameworks/telephony-common-stub/src/**/*.java",
+     ],
+ }
++
++cc_prebuilt_library_shared {
++    name: "libssl-v33",
++    vendor: true,
++    strip: {
++        none: true,
++    },
++    target: {
++        android_arm: {
++            srcs: ["vndk/v33/arm/libssl-v33.so"],
++            shared_libs: ["libcrypto-v33"],
++        },
++        android_arm64: {
++            srcs: ["vndk/v33/arm64/libssl-v33.so"],
++            shared_libs: ["libcrypto-v33"],
++        },
++    },
++    compile_multilib: "both",
++}

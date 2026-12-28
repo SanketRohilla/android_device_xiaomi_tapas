@@ -50,6 +50,9 @@ class Power : public BnPower {
             const std::vector<CompositionData>& data) override;
     ndk::ScopedAStatus sendCompositionUpdate(
             const CompositionUpdate& update) override;
+    ndk::ScopedAStatus setNodeCeiling(const std::string& nodePath, int64_t maxCeiling,
+                                      int64_t minFloor) override;
+    ndk::ScopedAStatus clearNodeCeiling(const std::string& nodePath) override;
 
     void updateSessionVote(uint64_t sessionId, int32_t uclampMin);
     void removeSession(uint64_t sessionId);

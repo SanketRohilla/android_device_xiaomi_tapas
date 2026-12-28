@@ -1,0 +1,1 @@
+lunch lineage_tapas-cp2a-userdebug && m evolution

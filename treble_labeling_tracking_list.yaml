@@ -1,0 +1,8 @@
+# Treble Labeling tracking list
+coredomain_in_vendor: []
+platform_file_in_vendor_file_contexts: []
+platform_apps_in_vendor_seapp_contexts:
+  - apk: PowerOffAlarm.apk
+    bug: 0
+non_coredomain_for_platform_apps: []
+coredomain_for_vendor_apps: []

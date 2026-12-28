@@ -54,9 +54,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/wlan \
     hardware/qcom-caf/wlan/qcwcn
 
-$(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
+$(call soong_config_set,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 $(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
-$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
+$(call soong_config_set,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
 
 # Open-Source AIDL / QTI HALs
 PRODUCT_PACKAGES += \
@@ -245,3 +245,5 @@ $(call inherit-product-if-exists, hardware/dolby/dolby.mk)
 ifeq ($(TARGET_USES_MIUI_CAMERA),true)
 $(call inherit-product-if-exists, device/xiaomi/tapas-miuicamera/device.mk)
 endif
+
+PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := device/xiaomi/tapas/treble_labeling_tracking_list.yaml

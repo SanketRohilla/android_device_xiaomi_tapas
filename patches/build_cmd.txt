@@ -1,0 +1,1 @@
+export TARGET_RELEASE=cp2a && source build/envsetup.sh && lunch yaap_tapas-cp2a-userdebug && m yaap

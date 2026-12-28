@@ -1,0 +1,1 @@
+Disabled hardware/xiaomi/aidl/touch/Android.bp and hardware/xiaomi/packages/RemoteButtons/Android.bp in YAAP 17 (lacks vendor.lineage.touch-V1-ndk and RemoteButtons-core)

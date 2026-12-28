@@ -1,0 +1,4 @@
+PixelOS 17 (seventeen, cp2a) extra module notes:
+- Disabled hardware/xiaomi/packages/RemoteButtons/Android.bp -> Android.bp.disabled (imports missing device/lineage/atv)
+- Removed prebuilts/misc/protobuf_vendorcompat (duplicates hardware/lineage/compat)
+- Removed PixelOS-AOSP/android_packages_apps_DolbyAtmos via local manifest <remove-project>

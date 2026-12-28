@@ -4,7 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/rr_tapas.mk \
     $(LOCAL_DIR)/lineage_tapas.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_tapas-userdebug
+    rr_tapas-cp2a-userdebug \
+    lineage_tapas-cp2a-userdebug

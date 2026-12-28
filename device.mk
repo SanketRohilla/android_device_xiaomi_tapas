@@ -245,3 +245,5 @@ $(call inherit-product-if-exists, hardware/dolby/dolby.mk)
 ifeq ($(TARGET_USES_MIUI_CAMERA),true)
 $(call inherit-product-if-exists, device/xiaomi/tapas-miuicamera/device.mk)
 endif
+
+PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := device/xiaomi/tapas/treble_labeling_tracking_list.yaml

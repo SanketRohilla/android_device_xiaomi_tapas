@@ -1,0 +1,16 @@
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index 237f7aa1..7b73c060 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -31,9 +31,9 @@ lineage_generator {
+          "    gzip -d $(genDir)/kernel-uapi-headers.tar.gz; " +
+          "    tar -xf $(genDir)/kernel-uapi-headers.tar -C $(genDir); " +
+          "else " +
+-         "    $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install; " +
++         "    if [ -d \"$(TARGET_KERNEL_SOURCE)\" ]; then $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install && vendor/lineage/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir); else mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir)/usr/include; fi; " +
+          "fi; " +
+-         "vendor/lineage/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir))",
++         ")",
+ 
+     // Directories that can be imported by a cc_* module generated_headers property
+     export_include_dirs: [

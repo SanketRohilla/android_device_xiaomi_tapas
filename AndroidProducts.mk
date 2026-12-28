@@ -4,7 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/halcyon_tapas.mk \
     $(LOCAL_DIR)/lineage_tapas.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_tapas-userdebug
+    halcyon_tapas-cp2a-userdebug \
+    lineage_tapas-cp2a-userdebug

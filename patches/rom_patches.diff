@@ -1,0 +1,49 @@
+=== REPO frameworks/opt/telephony ===
+diff --git a/src/java/com/android/internal/telephony/data/DataServiceManager.java b/src/java/com/android/internal/telephony/data/DataServiceManager.java
+index 98857b3..783bb53 100644
+--- a/src/java/com/android/internal/telephony/data/DataServiceManager.java
++++ b/src/java/com/android/internal/telephony/data/DataServiceManager.java
+@@ -234,11 +234,11 @@ public class DataServiceManager extends Handler {
+         }
+     }
+ 
+-    private final class DataServiceCallbackWrapper extends IDataServiceCallback.Stub {
++    public class DataServiceCallbackWrapper extends IDataServiceCallback.Stub {
+ 
+         private final String mTag;
+ 
+-        DataServiceCallbackWrapper(String tag) {
++        public DataServiceCallbackWrapper(String tag) {
+             mTag = tag;
+         }
+ 
+=== REPO packages/apps/DocumentsUI ===
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 3e39327fc..8265f9066 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -35,6 +35,7 @@
+     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS"/>
++    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ 
+     <!-- Permission required for reading the network status -->
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+=== REPO vendor/lineage ===
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index e69a6a1..6d662f5 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -31,9 +31,8 @@ lineage_generator {
+          "    gzip -d $(genDir)/kernel-uapi-headers.tar.gz; " +
+          "    tar -xf $(genDir)/kernel-uapi-headers.tar -C $(genDir); " +
+          "else " +
+-         "    $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install; " +
+-         "fi; " +
+-         "vendor/lineage/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir))",
++         "    if [ -d \"$(TARGET_KERNEL_SOURCE)\" ]; then $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install && vendor/lineage/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir); else mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir)/usr/include; fi; " +
++         "fi)",
+ 
+     // Directories that can be imported by a cc_* module generated_headers property
+     export_include_dirs: [

@@ -8,7 +8,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from tapas device
-TARGET_USES_MIUI_CAMERA ?= $(if $(wildcard device/xiaomi/tapas-miuicamera/device.mk),true,false)
+TARGET_USES_MIUI_CAMERA := true
 
 $(call inherit-product, device/xiaomi/tapas/device.mk)
 
@@ -35,3 +35,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="tapas_global-user 15 AQ3A.240829.003 OS2.0.210.0.VMTMIXM release-keys" \
     BuildFingerprint=Redmi/tapas_global/tapas:15/AQ3A.240829.003/OS2.0.210.0.VMTMIXM:user/release-keys
+
+TARGET_FACE_UNLOCK_SUPPORTED := true
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.crdroid.maintainer=SanketRohilla-TeamRemixReborn

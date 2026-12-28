@@ -1,0 +1,6 @@
+The Clover Project 17 (17, cp2a) extra notes:
+- Disabled hardware/xiaomi/aidl/touch/Android.bp -> Android.bp.disabled (vendor.lineage.touch not present)
+- Disabled hardware/xiaomi/packages/RemoteButtons/Android.bp -> Android.bp.disabled (device/lineage/atv not present)
+- Removed prebuilts/misc/protobuf_vendorcompat (duplicates hardware/lineage/compat)
+- Added LineageOS/android_packages_apps_EuiccPolicy (lineage-24.0) to local manifest for XiaomiEuicc
+- Added -include vendor/clover-priv/keys/keys.mk to clover_tapas.mk so UNOFFICIAL builds sign with TeamRemixReborn releasekey

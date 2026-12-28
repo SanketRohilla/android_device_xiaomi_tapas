@@ -1,0 +1,2 @@
+export CLOVER_MAINTAINER=SanketRohilla-TeamRemixReborn
+lunch clover_tapas-cp2a-userdebug && m clover

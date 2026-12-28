@@ -1,0 +1,34 @@
+total 76
+drwxrwxr-x 16 vampirexremix vampirexremix 4096 Dec 28 04:12 .
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 ..
+-rw-rw-r--  1 vampirexremix vampirexremix   90 Dec 28 04:12 Android.bp
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 _backend
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 biometrics
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 camera
+lrwxrwxrwx  1 vampirexremix vampirexremix   48 Dec 28 04:12 .clang-format -> ../../../build/soong/scripts/system-clang-format
+drwxrwxr-x  2 vampirexremix vampirexremix 4096 Dec 28 04:12 compatibility_matrices
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 fastboot
+drwxrwxr-x  4 vampirexremix vampirexremix 4096 Dec 28 04:12 _frameworks
+lrwxrwxrwx  1 vampirexremix vampirexremix   54 Dec 28 04:12 .git -> ../../../.repo/projects/hardware/clover/interfaces.git
+-rw-rw-r--  1 vampirexremix vampirexremix    7 Dec 28 04:12 .gitignore
+drwxrwxr-x  2 vampirexremix vampirexremix 4096 Dec 28 04:12 ir
+drwxrwxr-x  2 vampirexremix vampirexremix 4096 Dec 28 04:12 LICENSES
+drwxrwxr-x  4 vampirexremix vampirexremix 4096 Dec 28 04:12 light
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 power-libperfmgr
+drwxrwxr-x  4 vampirexremix vampirexremix 4096 Dec 28 04:12 radio
+drwxrwxr-x  2 vampirexremix vampirexremix 4096 Dec 28 04:12 sensors
+-rwxrwxr-x  1 vampirexremix vampirexremix  407 Dec 28 04:12 update-makefiles.sh
+drwxrwxr-x  6 vampirexremix vampirexremix 4096 Dec 28 04:12 usb
+drwxrwxr-x  3 vampirexremix vampirexremix 4096 Dec 28 04:12 vibrator
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gh" fetch="https://github.com" />
+    <project path="device/xiaomi/tapas" name="SanketRohilla/android_device_xiaomi_tapas" remote="gh" revision="lineage-24.0" />
+    <project path="device/xiaomi/tapas-kernel" name="SanketRohilla/android_device_xiaomi_tapas-kernel" remote="gh" revision="lineage-24.0" />
+    <project path="vendor/xiaomi/tapas" name="SanketRohilla/proprietary_vendor_xiaomi_tapas" remote="gh" revision="lineage-24.0" />
+    <project path="device/xiaomi/tapas-miuicamera" name="SanketRohilla/android_device_xiaomi_tapas-miuicamera" remote="gh" revision="lineage-24.0" />
+    <project path="vendor/xiaomi/tapas-miuicamera" name="SanketRohilla/vendor_xiaomi_tapas-miuicamera" remote="gh" revision="lineage-24.0" />
+    <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="gh" revision="lineage-24.0" />
+    <project path="hardware/dolby" name="SanketRohilla/android_hardware_dolby" remote="gh" revision="lineage-24.0" />
+    <project path="packages/apps/EuiccPolicy" name="LineageOS/android_packages_apps_EuiccPolicy" remote="gh" revision="lineage-24.0" />
+</manifest>

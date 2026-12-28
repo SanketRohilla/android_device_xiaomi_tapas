@@ -1,0 +1,84 @@
+=== REPO frameworks/opt/telephony ===
+diff --git a/src/java/com/android/internal/telephony/data/DataServiceManager.java b/src/java/com/android/internal/telephony/data/DataServiceManager.java
+index 98857b3..783bb53 100644
+--- a/src/java/com/android/internal/telephony/data/DataServiceManager.java
++++ b/src/java/com/android/internal/telephony/data/DataServiceManager.java
+@@ -234,11 +234,11 @@ public class DataServiceManager extends Handler {
+         }
+     }
+ 
+-    private final class DataServiceCallbackWrapper extends IDataServiceCallback.Stub {
++    public class DataServiceCallbackWrapper extends IDataServiceCallback.Stub {
+ 
+         private final String mTag;
+ 
+-        DataServiceCallbackWrapper(String tag) {
++        public DataServiceCallbackWrapper(String tag) {
+             mTag = tag;
+         }
+ 
+=== REPO packages/apps/DocumentsUI ===
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 3e39327fc..8265f9066 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -35,6 +35,7 @@
+     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS"/>
++    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ 
+     <!-- Permission required for reading the network status -->
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+=== REPO vendor/clover ===
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index 4923719..c6f2b62 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -31,9 +31,8 @@ clover_generator {
+          "    gzip -d $(genDir)/kernel-uapi-headers.tar.gz; " +
+          "    tar -xf $(genDir)/kernel-uapi-headers.tar -C $(genDir); " +
+          "else " +
+-         "    $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install; " +
+-         "fi; " +
+-         "vendor/clover/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir))",
++         "    if [ -d \"$(TARGET_KERNEL_SOURCE)\" ]; then $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install && vendor/clover/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir); else mkdir -p $(KERNEL_BUILD_OUT_PREFIX)$(genDir)/usr/include; fi; " +
++         "fi)",
+ 
+     // Directories that can be imported by a cc_* module generated_headers property
+     export_include_dirs: [
+=== clover_tapas.mk ===
+#
+# SPDX-FileCopyrightText: 2026 TeamRemixReborn
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Inherit from those products. Most specific first.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+
+# Inherit from tapas device
+TARGET_USES_MIUI_CAMERA ?= $(if $(wildcard device/xiaomi/tapas-miuicamera/device.mk),true,false)
+
+$(call inherit-product, device/xiaomi/tapas/device.mk)
+
+# Inherit some common Lineage stuff.
+$(call inherit-product-if-exists, vendor/clover/config/common_full_phone.mk)
+
+# LineageSDK & Health removed for Clover
+
+PRODUCT_NAME := clover_tapas
+CLOVER_MAINTAINER := SanketRohilla-TeamRemixReborn
+WITH_GMS := true
+PRODUCT_DEVICE := tapas
+PRODUCT_MANUFACTURER := Xiaomi
+PRODUCT_BRAND := Redmi
+PRODUCT_MODEL := Redmi Note 12
+
+PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="tapas_global-user 15 AQ3A.240829.003 OS2.0.210.0.VMTMIXM release-keys" \
+    BuildFingerprint=Redmi/tapas_global/tapas:15/AQ3A.240829.003/OS2.0.210.0.VMTMIXM:user/release-keys
+
+-include vendor/clover-priv/keys/keys.mk

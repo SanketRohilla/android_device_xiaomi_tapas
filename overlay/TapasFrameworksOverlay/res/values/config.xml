@@ -75,7 +75,4 @@
         <item>600.0</item>
         <item>700.0</item>
     </array>
-
-    <!-- Disable heavy GPU blur expansion on Adreno 610 for 120Hz fluidity -->
-    <bool name="config_enableBlurExpansion">false</bool>
 </resources>

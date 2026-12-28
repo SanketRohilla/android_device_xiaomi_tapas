@@ -27,6 +27,10 @@
 /dev/dma_heap/qcom,system-uncached                                       u:object_r:dmabuf_system_heap_device:s0
 /dev/dma_heap/qcom,display                                               u:object_r:vendor_dmabuf_display_heap_device:s0
 /dev/dma_heap/qcom,user-contig                                           u:object_r:vendor_dmabuf_user_contig_heap_device:s0
+/dev/dma_heap/qcom,secure-cdsp                                           u:object_r:vendor_dmabuf_secure_cdsp_heap_device:s0
+/dev/dma_heap/qcom,secure-display                                        u:object_r:vendor_dmabuf_secure_display_heap_device:s0
+/dev/dma_heap/qcom,secure-non-pixel                                      u:object_r:vendor_dmabuf_secure_non_pixel:s0
+/dev/dma_heap/qcom,secure-pixel                                          u:object_r:vendor_dmabuf_secure_pixel:s0
 
 # QTI / Stock Vendor HALs (OS2.0.210.0 naming alignment)
 /vendor/bin/hw/android\.hardware\.audio\.service_64                       u:object_r:hal_audio_default_exec:s0

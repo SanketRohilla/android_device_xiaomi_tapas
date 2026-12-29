@@ -13,6 +13,11 @@ $(call inherit-product, device/xiaomi/tapas/device.mk)
 
 $(call inherit-product-if-exists, vendor/voltage/config/common_full_phone.mk)
 
+# VoltageOS puts pm.dexopt.* into PRODUCT_VENDOR_PROPERTIES (/vendor/build.prop),
+# which Android 17 vendor_init cannot set (future_pm_prop denial -> InitFatalReboot).
+PRODUCT_PRODUCT_PROPERTIES += $(filter pm.dexopt.%,$(PRODUCT_VENDOR_PROPERTIES))
+PRODUCT_VENDOR_PROPERTIES := $(filter-out pm.dexopt.%,$(PRODUCT_VENDOR_PROPERTIES))
+
 PRODUCT_NAME := voltage_tapas
 PRODUCT_DEVICE := tapas
 PRODUCT_MANUFACTURER := Xiaomi

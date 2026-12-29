@@ -1,0 +1,15 @@
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -572,8 +572,10 @@
+     sev.sigev_notify = SIGEV_THREAD;
+     sev.sigev_notify_function = auto_reboot_timer_callback;
+ 
+-    if (int r = timer_create(CLOCK_BOOTTIME_ALARM, &sev, &auto_reboot_timer); r != 0) {
+-        LOG(FATAL) << "auto_reboot: timer_create failed: " << strerror(errno);
++    if (timer_create(CLOCK_BOOTTIME_ALARM, &sev, &auto_reboot_timer) != 0 &&
++        timer_create(CLOCK_BOOTTIME, &sev, &auto_reboot_timer) != 0) {
++        PLOG(ERROR) << "auto_reboot: timer_create failed";
++        auto_reboot_timer = nullptr;
+     }
+ }
+ 
